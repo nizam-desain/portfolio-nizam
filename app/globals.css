@@ -19,14 +19,14 @@
   --graphite: 58 64 75;      /* long text        #3A404B */
   --stone: 98 107 120;       /* secondary text   #626B78 slate (5.2:1) */
   --line: 32 36 44;          /* hairlines, used with alpha */
-  --sage: 255 214 232;       /* highlight fill   #FFD6E8 bubblegum */
-  --sage-ink: 194 24 91;     /* accent text      #C2185B magenta (5.9:1) */
-  --oxide: 194 65 12;        /* warm accent      #C2410C race orange (5.2:1) */
-  --lav: 255 138 198;        /* pink             #FF8AC6 */
-  --teal: 46 160 241;        /* electric blue    #2EA0F1 */
-  --pink: 255 46 136;        /* hot pink         #FF2E88 (decor) */
+  --sage: 241 230 204;       /* highlight fill   #F1E6CC champagne */
+  --sage-ink: 30 58 138;     /* accent text      #1E3A8A royal navy (9:1) */
+  --oxide: 138 97 22;        /* warm accent      #8A6116 deep gold (5.3:1) */
+  --lav: 201 162 75;         /* champagne gold   #C9A24B */
+  --teal: 37 99 235;         /* royal blue       #2563EB */
+  --pink: 14 26 43;          /* midnight         #0E1A2B (decor) */
   --race: 255 106 19;        /* track orange     #FF6A13 (decor) */
-  --sun: 255 212 59;         /* sunny yellow     #FFD43B (decor) */
+  --sun: 215 176 106;        /* gold             #D7B06A (decor) */
   --night: 17 24 39;         /* dark bands       #111827 */
   --ivory: 246 244 239;      /* text on night    #F6F4EF */
   --shadow: 32 36 60;
@@ -57,11 +57,12 @@
   --graphite: 213 218 227;
   --stone: 183 192 206;      /* #B7C0CE soft silver (10:1) */
   --line: 183 192 206;
-  --sage: 255 138 198;       /* pink fill, dark text on it */
-  --sage-ink: 255 138 198;   /* pink accent text */
-  --oxide: 255 159 67;       /* orange accent */
-  --lav: 255 138 198;
-  --teal: 86 182 255;
+  --sage: 232 201 130;       /* gold fill, dark text on it */
+  --sage-ink: 232 201 130;   /* gold accent text */
+  --oxide: 240 214 160;      /* pale gold accent */
+  --lav: 201 162 75;
+  --teal: 120 160 255;
+  --pink: 232 201 130;
   --night: 22 30 51;         /* bands lift off the ground */
   --shadow: 0 0 0;
   color-scheme: dark;
@@ -87,8 +88,8 @@
     z-index: -1;
     pointer-events: none;
     background:
-      radial-gradient(60vw 50vh at 85% -10%, rgb(255 214 232 / 0.75), transparent 70%),
-      radial-gradient(50vw 45vh at -10% 30%, rgb(255 225 200 / 0.6), transparent 70%);
+      radial-gradient(60vw 50vh at 85% -10%, rgb(241 230 204 / 0.8), transparent 70%),
+      radial-gradient(50vw 45vh at -10% 30%, rgb(219 228 247 / 0.75), transparent 70%);
   }
   .dark body::before {
     background:
@@ -194,13 +195,13 @@
     position: absolute;
     inset: 0;
     z-index: -1;
-    background: linear-gradient(110deg, rgb(var(--pink)), rgb(var(--race)) 60%, rgb(var(--sun)));
+    background: linear-gradient(110deg, #0E1A2B, #1E3A8A 45%, #8A6116 80%, #D7B06A);
     opacity: 0;
     transform: translateX(-30%);
     transition: opacity var(--t-slow) var(--ease-out), transform var(--t-cine) var(--ease-out);
   }
   .slab:hover::before, .slab:focus-visible::before { opacity: 1; transform: none; }
-  .slab:hover, .slab:focus-visible { color: #fff; transform: translateY(-2px); box-shadow: 0 18px 40px -16px rgb(255 46 136 / 0.6); }
+  .slab:hover, .slab:focus-visible { color: #fff; transform: translateY(-2px); box-shadow: 0 18px 40px -16px rgb(138 97 22 / 0.55); }
   .dark .slab:hover, .dark .slab:focus-visible { color: #0b1020; }
 
   .ghost {
@@ -260,7 +261,7 @@
   .no-scrollbar { scrollbar-width: none; }
   .no-scrollbar::-webkit-scrollbar { display: none; }
   .text-gradient {
-    background: linear-gradient(100deg, rgb(var(--pink)), rgb(var(--race)) 35%, #E6A800 55%, rgb(var(--pink)) 80%, rgb(var(--sage-ink)));
+    background: linear-gradient(100deg, #6E4E10, #B8892F 30%, #D9B262 50%, #8A6116 75%, #1E3A8A);
     background-size: 250% 100%;
     -webkit-background-clip: text;
     background-clip: text;
@@ -389,7 +390,7 @@
 /* ── Toy layer (playful v3) ─────────────────────────────────── */
 .toy-card {
   border-radius: 28px;
-  box-shadow: 0 30px 60px -28px rgb(255 46 136 / 0.55), 0 0 0 4px rgb(var(--paper));
+  box-shadow: 0 30px 60px -28px rgb(14 26 43 / 0.6), 0 0 0 1.5px rgb(215 176 106 / 0.75), 0 0 0 5px rgb(var(--paper));
 }
 .toy-still { display: none; }
 .toy-ticker {
@@ -415,7 +416,7 @@
   .toy-spin { animation: toy-spin 24s linear infinite; transform-box: view-box; }
   .toy-lane { animation: toy-lane 0.9s linear infinite; }
   .card, .img-frame { transition: transform var(--t-slow) var(--ease-out), box-shadow var(--t-slow) var(--ease-out); }
-  a:hover > .img-frame, a:focus-visible > .img-frame { transform: translateY(-6px) rotate(-0.6deg); box-shadow: 0 34px 60px -30px rgb(255 46 136 / 0.55); }
+  a:hover > .img-frame, a:focus-visible > .img-frame { transform: translateY(-6px) rotate(-0.6deg); box-shadow: 0 34px 60px -30px rgb(138 97 22 / 0.5); }
 }
 @media (prefers-reduced-motion: reduce) {
   .toy-move { display: none; }
@@ -427,3 +428,5 @@
 @keyframes toy-bob { 0%, 100% { transform: translateY(0) rotate(-6deg); } 50% { transform: translateY(-10px) rotate(6deg); } }
 @keyframes toy-spin { to { transform: rotate(360deg); } }
 @keyframes toy-lane { to { stroke-dashoffset: -22; } }
+
+.dark .text-gradient { background-image: linear-gradient(100deg, #B8892F, #F0D9A0 35%, #D7B06A 60%, #FFF1CF 80%, #B8892F); }

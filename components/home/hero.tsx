@@ -57,13 +57,13 @@ export function Hero() {
         <div className="col-span-4 md:col-span-8 md:col-start-3 lg:col-span-5 lg:col-start-8">
           <HeroDepth>
             <div className="hero-img img-frame relative aspect-[4/5] w-full" data-depth="0.4">
-              <Image src="/art/hero.jpg" alt="Original 3D still life: a stack of paper forms, a teal arch, a glass cube with an indigo core and a peach sphere" fill priority sizes="(min-width: 1024px) 38vw, 90vw" className="object-cover" />
-              <span className="absolute right-3 top-3 rounded-full bg-white/70 px-3 py-1 text-[0.7rem] font-semibold text-[#20242C] backdrop-blur-md">Original artwork</span>
+              <Image src="/art/hero-lux.jpg" alt="Original 3D still life: an ivory gift box tied with a gold ribbon on a black velvet podium, before an art-deco gold fan, with a crystal cube, black and gold spheres and a strand of pearls" fill priority sizes="(min-width: 1024px) 38vw, 90vw" className="object-cover" />
+              <span className="absolute left-3 top-3 rounded-full bg-white/75 px-3 py-1 text-[0.7rem] font-semibold text-[#20242C] backdrop-blur-md">Original artwork</span>
             </div>
             <div className="fade absolute -bottom-10 -left-4 w-[64%] sm:-left-10" style={{ ["--i" as string]: 7 }} data-depth="1">
               <ToyRace className="aspect-[4/3] rotate-[-3deg]" />
             </div>
-            <div className="fade card absolute -right-3 top-[26%] w-[58%] sm:top-[40%] p-4 backdrop-blur-xl sm:-right-8 sm:p-5" style={{ ["--i" as string]: 8 }} data-depth="1.6">
+            <div className="fade card absolute -right-3 top-[7%] w-[58%] sm:top-[9%] p-4 backdrop-blur-xl sm:-right-8 sm:p-5" style={{ ["--i" as string]: 8 }} data-depth="1.6">
               <p className="meta text-sage-ink">Currently</p>
               <p className="mt-1.5 text-small font-semibold leading-snug">{profile.role}</p>
               <p className="text-small text-stone">Mattel Indonesia · {profile.location}</p>

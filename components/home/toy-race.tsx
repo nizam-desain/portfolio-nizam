@@ -1,5 +1,5 @@
 // Original toy-race animation: two die-cast style cars loop an orange track
-// while pink sparkles twinkle. Pure SVG + SMIL/CSS, no images, no brand marks.
+// beside a gold trophy and twinkling sparkles. Pure SVG + SMIL/CSS, no images, no brand marks.
 // Reduced motion: cars park on the track and nothing moves.
 
 const TRACK =
@@ -38,29 +38,32 @@ function Sparkle({ x, y, s, d, c }: { x: number; y: number; s: number; d: number
 export function ToyRace({ className = "" }: { className?: string }) {
   return (
     <div className={`toy-card relative overflow-hidden ${className}`}>
-      <svg viewBox="0 0 400 300" className="block h-full w-full" role="img" aria-label="Animated illustration: two toy race cars loop an orange track among pink sparkles">
+      <svg viewBox="0 0 400 300" className="block h-full w-full" role="img" aria-label="Animated illustration: two toy race cars loop an orange track beside a gold trophy">
         <defs>
           <radialGradient id="toy-bg" cx="70%" cy="20%" r="95%">
-            <stop offset="0" stopColor="#FFE3F1" />
-            <stop offset="0.55" stopColor="#FFC2DF" />
-            <stop offset="1" stopColor="#FFB38A" />
+            <stop offset="0" stopColor="#1F2E4D" />
+            <stop offset="0.6" stopColor="#111A2E" />
+            <stop offset="1" stopColor="#070A12" />
           </radialGradient>
           <linearGradient id="toy-heart" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stopColor="#FF8AC6" />
-            <stop offset="1" stopColor="#FF2E88" />
+            <stop offset="0" stopColor="#F3DDA6" />
+            <stop offset="1" stopColor="#B8892F" />
           </linearGradient>
         </defs>
         <rect width="400" height="300" fill="url(#toy-bg)" />
         {/* sunburst */}
-        <g opacity="0.22" className="toy-spin" style={{ transformOrigin: "300px 70px" }}>
+        <g opacity="0.16" className="toy-spin" style={{ transformOrigin: "300px 70px" }}>
           {Array.from({ length: 12 }, (_, i) => (
-            <path key={i} d="M300 70 L292 -60 L308 -60 Z" fill="#fff" transform={`rotate(${i * 30} 300 70)`} />
+            <path key={i} d="M300 70 L292 -60 L308 -60 Z" fill="#D7B06A" transform={`rotate(${i * 30} 300 70)`} />
           ))}
         </g>
         {/* glossy heart */}
         <g className="toy-bob" style={{ transformOrigin: "64px 70px" }}>
-          <path d="M64 96 C30 72 34 44 52 44 C60 44 64 50 64 54 C64 50 68 44 76 44 C94 44 98 72 64 96 Z" fill="url(#toy-heart)" />
-          <path d="M50 52 C54 49 58 50 59 53" stroke="#fff" strokeWidth="3" strokeLinecap="round" fill="none" opacity="0.8" />
+          <path d="M44 40 H84 V52 C84 66 76 76 64 78 C52 76 44 66 44 52 Z" fill="url(#toy-heart)" />
+          <path d="M44 46 C34 46 32 60 46 64 M84 46 C94 46 96 60 82 64" stroke="#D7B06A" strokeWidth="4" fill="none" strokeLinecap="round" />
+          <rect x="60" y="78" width="8" height="10" fill="#B8892F" />
+          <rect x="50" y="88" width="28" height="7" rx="2" fill="#D7B06A" />
+          <path d="M52 46 C53 56 56 62 60 66" stroke="#fff" strokeWidth="2.5" strokeLinecap="round" fill="none" opacity="0.7" />
         </g>
         {/* track: shadow, body, lane dashes */}
         <path d={TRACK} fill="none" stroke="#B4410E" strokeWidth="20" strokeLinecap="round" opacity="0.35" transform="translate(0 6)" />
@@ -69,26 +72,26 @@ export function ToyRace({ className = "" }: { className?: string }) {
         {/* cars in motion */}
         <g className="toy-move">
           <g>
-            <Car body="#FF2E88" stripe="#FFFFFF" num="07" />
+            <Car body="#D7B06A" stripe="#0E1A2B" num="07" />
             <animateMotion dur="3.4s" repeatCount="indefinite" rotate="auto" path={TRACK} keyPoints="0;1" keyTimes="0;1" calcMode="spline" keySplines="0.45 0 0.35 1" />
           </g>
           <g>
-            <Car body="#2B59FF" stripe="#FFD43B" num="24" />
+            <Car body="#2563EB" stripe="#F3DDA6" num="24" />
             <animateMotion dur="3.4s" begin="-1.5s" repeatCount="indefinite" rotate="auto" path={TRACK} keyPoints="0;1" keyTimes="0;1" calcMode="spline" keySplines="0.45 0 0.35 1" />
           </g>
         </g>
         {/* parked cars (reduced motion) */}
         <g className="toy-still">
-          <g transform="translate(96 228)"><Car body="#FF2E88" stripe="#FFFFFF" num="07" /></g>
-          <g transform="translate(330 228)"><Car body="#2B59FF" stripe="#FFD43B" num="24" /></g>
+          <g transform="translate(96 228)"><Car body="#D7B06A" stripe="#0E1A2B" num="07" /></g>
+          <g transform="translate(330 228)"><Car body="#2563EB" stripe="#F3DDA6" num="24" /></g>
         </g>
         <Sparkle x={330} y={150} s={11} d={0} c="#fff" />
-        <Sparkle x={110} y={150} s={8} d={0.6} c="#FF2E88" />
-        <Sparkle x={200} y={40} s={9} d={1.1} c="#FFD43B" />
+        <Sparkle x={110} y={150} s={8} d={0.6} c="#D7B06A" />
+        <Sparkle x={200} y={40} s={9} d={1.1} c="#F3DDA6" />
         <Sparkle x={366} y={46} s={6} d={1.7} c="#fff" />
-        <Sparkle x={36} y={190} s={6} d={0.3} c="#2B59FF" />
+        <Sparkle x={36} y={190} s={6} d={0.3} c="#7FA2FF" />
       </svg>
-      <span className="absolute right-3 top-3 rounded-full bg-white/75 px-3 py-1 text-[0.7rem] font-bold text-[#20242C] backdrop-blur-md">Original animation</span>
+      <span className="absolute right-3 top-3 rounded-full border border-[#D7B06A]/60 bg-[#0E1A2B]/70 px-3 py-1 text-[0.7rem] font-bold text-[#F3DDA6] backdrop-blur-md">Original animation</span>
     </div>
   );
 }
@@ -99,17 +102,17 @@ export function ToyTicker({ items }: { items: string[] }) {
       {items.map((t, i) => (
         <span key={t + k} className="flex items-center gap-6">
           <span>{t}</span>
-          <span className={["text-[#FFD43B]", "text-white", "text-[#2B59FF]", "text-[#FFD43B]"][i % 4]}>✦</span>
+          <span className={k === "a" || k === "b" ? "text-[#D7B06A]" : "text-[#0E1A2B]"}>✦</span>
         </span>
       ))}
     </div>
   );
   return (
     <div aria-hidden className="relative z-[1] -mt-6 mb-10 overflow-hidden py-6">
-      <div className="toy-ticker relative z-[2] bg-[#FF2E88] text-white">
+      <div className="toy-ticker relative z-[2] bg-[#0E1A2B] text-[#F3DDA6]">
         <div className="toy-ticker-track">{row("a")}{row("b")}</div>
       </div>
-      <div className="toy-ticker toy-ticker--rev relative z-[1] -mt-1 bg-[#FF6A13] text-[#1a0f0a]">
+      <div className="toy-ticker toy-ticker--rev relative z-[1] -mt-1 bg-gradient-to-r from-[#B8892F] via-[#E6C77F] to-[#B8892F] text-[#0E1A2B]">
         <div className="toy-ticker-track">{row("c")}{row("d")}</div>
       </div>
     </div>
