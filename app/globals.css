@@ -19,11 +19,14 @@
   --graphite: 58 64 75;      /* long text        #3A404B */
   --stone: 98 107 120;       /* secondary text   #626B78 slate (5.2:1) */
   --line: 32 36 44;          /* hairlines, used with alpha */
-  --sage: 201 231 221;       /* highlight fill   #C9E7DD soft teal */
-  --sage-ink: 76 84 165;     /* accent text      #4C54A5 refined indigo (6.4:1) */
-  --oxide: 182 83 59;        /* warm accent      #B6533B coral (4.9:1) */
-  --lav: 168 164 244;        /* lavender         #A8A4F4 */
-  --teal: 117 212 197;       /* teal             #75D4C5 */
+  --sage: 255 214 232;       /* highlight fill   #FFD6E8 bubblegum */
+  --sage-ink: 194 24 91;     /* accent text      #C2185B magenta (5.9:1) */
+  --oxide: 194 65 12;        /* warm accent      #C2410C race orange (5.2:1) */
+  --lav: 255 138 198;        /* pink             #FF8AC6 */
+  --teal: 46 160 241;        /* electric blue    #2EA0F1 */
+  --pink: 255 46 136;        /* hot pink         #FF2E88 (decor) */
+  --race: 255 106 19;        /* track orange     #FF6A13 (decor) */
+  --sun: 255 212 59;         /* sunny yellow     #FFD43B (decor) */
   --night: 17 24 39;         /* dark bands       #111827 */
   --ivory: 246 244 239;      /* text on night    #F6F4EF */
   --shadow: 32 36 60;
@@ -54,9 +57,11 @@
   --graphite: 213 218 227;
   --stone: 183 192 206;      /* #B7C0CE soft silver (10:1) */
   --line: 183 192 206;
-  --sage: 117 212 197;       /* teal fill, dark text on it */
-  --sage-ink: 168 164 244;   /* lavender accent text */
-  --oxide: 244 169 138;      /* peach accent */
+  --sage: 255 138 198;       /* pink fill, dark text on it */
+  --sage-ink: 255 138 198;   /* pink accent text */
+  --oxide: 255 159 67;       /* orange accent */
+  --lav: 255 138 198;
+  --teal: 86 182 255;
   --night: 22 30 51;         /* bands lift off the ground */
   --shadow: 0 0 0;
   color-scheme: dark;
@@ -82,8 +87,8 @@
     z-index: -1;
     pointer-events: none;
     background:
-      radial-gradient(60vw 50vh at 85% -10%, rgb(232 238 247 / 0.9), transparent 70%),
-      radial-gradient(50vw 45vh at -10% 30%, rgb(239 237 248 / 0.8), transparent 70%);
+      radial-gradient(60vw 50vh at 85% -10%, rgb(255 214 232 / 0.75), transparent 70%),
+      radial-gradient(50vw 45vh at -10% 30%, rgb(255 225 200 / 0.6), transparent 70%);
   }
   .dark body::before {
     background:
@@ -120,20 +125,20 @@
 
   /* Display voice: Instrument Serif, sentence case, comfortable leading. */
   .display {
-    font-family: var(--font-serif);
-    font-weight: 400;
-    letter-spacing: -0.012em;
-    line-height: 1.04;
+    font-family: "Aptos Display", Aptos, var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+    font-weight: 700;
+    letter-spacing: -0.035em;
+    line-height: 1.02;
   }
   .accent-serif {
-    font-family: var(--font-serif);
-    font-style: italic;
-    font-weight: 400;
-    letter-spacing: -0.01em;
+    font-family: "Aptos Display", Aptos, var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+    font-style: normal;
+    font-weight: 800;
+    letter-spacing: -0.035em;
   }
   /* Labels: small sans caps, readable (12px), never monospace. */
   .meta {
-    font-family: var(--font-sans);
+    font-family: Aptos, var(--font-sans), ui-sans-serif, sans-serif;
     font-size: 0.75rem;
     line-height: 1.45;
     font-weight: 600;
@@ -189,13 +194,13 @@
     position: absolute;
     inset: 0;
     z-index: -1;
-    background: linear-gradient(110deg, rgb(var(--sage-ink)), rgb(var(--lav)) 55%, rgb(var(--teal)));
+    background: linear-gradient(110deg, rgb(var(--pink)), rgb(var(--race)) 60%, rgb(var(--sun)));
     opacity: 0;
     transform: translateX(-30%);
     transition: opacity var(--t-slow) var(--ease-out), transform var(--t-cine) var(--ease-out);
   }
   .slab:hover::before, .slab:focus-visible::before { opacity: 1; transform: none; }
-  .slab:hover, .slab:focus-visible { color: #fff; transform: translateY(-2px); box-shadow: 0 18px 40px -16px rgb(76 84 165 / 0.6); }
+  .slab:hover, .slab:focus-visible { color: #fff; transform: translateY(-2px); box-shadow: 0 18px 40px -16px rgb(255 46 136 / 0.6); }
   .dark .slab:hover, .dark .slab:focus-visible { color: #0b1020; }
 
   .ghost {
@@ -255,7 +260,8 @@
   .no-scrollbar { scrollbar-width: none; }
   .no-scrollbar::-webkit-scrollbar { display: none; }
   .text-gradient {
-    background: linear-gradient(100deg, rgb(var(--sage-ink)), rgb(var(--oxide)));
+    background: linear-gradient(100deg, rgb(var(--pink)), rgb(var(--race)) 35%, #E6A800 55%, rgb(var(--pink)) 80%, rgb(var(--sage-ink)));
+    background-size: 250% 100%;
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
@@ -379,3 +385,45 @@
 
 /* Light-ground renders sit slightly dimmer on the dark theme so they don't glare. */
 .dark .img-frame img { filter: brightness(0.9) saturate(1.05); }
+
+/* ── Toy layer (playful v3) ─────────────────────────────────── */
+.toy-card {
+  border-radius: 28px;
+  box-shadow: 0 30px 60px -28px rgb(255 46 136 / 0.55), 0 0 0 4px rgb(var(--paper));
+}
+.toy-still { display: none; }
+.toy-ticker {
+  transform: rotate(-1.6deg);
+  margin-inline: -2rem;
+  padding-block: 0.85rem;
+  font-family: "Aptos Display", Aptos, var(--font-sans), sans-serif;
+  font-weight: 800;
+  font-size: clamp(1.1rem, 0.8rem + 1.4vw, 2rem);
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  box-shadow: 0 14px 30px -18px rgb(0 0 0 / 0.35);
+}
+.toy-ticker--rev { transform: rotate(1deg); }
+.toy-ticker-track { display: flex; width: max-content; }
+.toy-ticker-row { display: flex; gap: 1.5rem; padding-right: 1.5rem; }
+@media (prefers-reduced-motion: no-preference) {
+  .text-gradient { animation: toy-shine 6s ease-in-out infinite alternate; }
+  .toy-ticker-track { animation: toy-marquee 28s linear infinite; }
+  .toy-ticker--rev .toy-ticker-track { animation-direction: reverse; animation-duration: 34s; }
+  .toy-twinkle { animation: toy-twinkle 2.2s ease-in-out infinite; transform-box: view-box; }
+  .toy-bob { animation: toy-bob 3s ease-in-out infinite; transform-box: view-box; }
+  .toy-spin { animation: toy-spin 24s linear infinite; transform-box: view-box; }
+  .toy-lane { animation: toy-lane 0.9s linear infinite; }
+  .card, .img-frame { transition: transform var(--t-slow) var(--ease-out), box-shadow var(--t-slow) var(--ease-out); }
+  a:hover > .img-frame, a:focus-visible > .img-frame { transform: translateY(-6px) rotate(-0.6deg); box-shadow: 0 34px 60px -30px rgb(255 46 136 / 0.55); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .toy-move { display: none; }
+  .toy-still { display: inline; }
+}
+@keyframes toy-shine { from { background-position: 0% 50%; } to { background-position: 100% 50%; } }
+@keyframes toy-marquee { to { transform: translateX(-50%); } }
+@keyframes toy-twinkle { 0%, 100% { transform: scale(0.55) rotate(0deg); opacity: 0.45; } 50% { transform: scale(1.15) rotate(45deg); opacity: 1; } }
+@keyframes toy-bob { 0%, 100% { transform: translateY(0) rotate(-6deg); } 50% { transform: translateY(-10px) rotate(6deg); } }
+@keyframes toy-spin { to { transform: rotate(360deg); } }
+@keyframes toy-lane { to { stroke-dashoffset: -22; } }

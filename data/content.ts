@@ -507,6 +507,7 @@ export const mattel: Role & { practice: { label: string; text: string }[] } = {
     "Validate feasibility and expected behaviour with technical colleagues.",
     "Test scenarios against agreed business rules.",
     "Report findings and proposed improvements.",
+    "Explore with developers whether new tools, such as an AI assistant for HR questions, are feasible.",
   ],
   practice: [
     { label: "Process analysis", text: "AS-IS and TO-BE workflows, hand-offs, exceptions." },
@@ -545,17 +546,28 @@ export const earlierRoles: Role[] = [
 
 export const leadership: Role[] = [
   {
+    id: "martech-hackathon",
+    organization: "1engage.ai Martech Hackathon",
+    role: "Team Lead",
+    period: "Dec 2026",
+    location: "Indonesia",
+    summary: "Leading a five-person team designing a WhatsApp wellness companion for a partner brand.",
+    highlights: [
+      "Designing a WhatsApp assistant for product questions and personalised follow-ups; mapped gaps in consultation access.",
+      "Outlined how the assistant answers from a curated knowledge base of approved product information; organised team tasks in Jira.",
+    ],
+  },
+  {
     id: "jakarta-mengabdi",
     organization: "Jakarta Mengabdi — Sapa Kampung 2026",
     role: "Sponsorship PIC",
-    period: "Feb 2026 – present",
+    period: "Feb – Dec 2026",
     location: "Pulau Pramuka & Pulau Tidung",
-    summary: "Led sponsorship acquisition for a community development programme in the Thousand Islands.",
-    keyResult: { value: "IDR 30M", label: "sponsorship secured from IKA Universitas Airlangga" },
+    summary: "Led sponsorship outreach for a community development programme in the Thousand Islands.",
+    keyResult: { value: "IDR 90M", label: "total sponsorship revenue secured by the programme" },
     highlights: [
-      "Secured IDR 30 million in sponsorship from IKA Universitas Airlangga (IKA UNAIR) through partnership development and negotiation.",
-      "Owned the process end to end — research, proposal, presentation, negotiation and partnership execution.",
-      "Coordinated committees and external partners so sponsorship deliverables matched programme operations.",
+      "Led sponsorship outreach, proposal development and negotiations for a programme that secured IDR 90 million in total sponsorship revenue.",
+      "Coordinated with IKA Universitas Airlangga and the organising committees to support activities on Pulau Pramuka and Pulau Tidung.",
     ],
   },
   {

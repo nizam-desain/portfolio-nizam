@@ -2,6 +2,7 @@ import Image from "next/image";
 import { hero, profile } from "@/data/content";
 import { HeroDepth } from "@/components/home/hero-depth";
 import { ArrowDown } from "@/components/ui/glyphs";
+import { ToyRace } from "@/components/home/toy-race";
 
 export function Hero() {
   return (
@@ -15,7 +16,7 @@ export function Hero() {
       <div className="frame grid-12 items-center gap-y-12 pb-16 md:pb-24 lg:min-h-[calc(100svh-var(--header-h))]">
         <div className="col-span-4 md:col-span-12 lg:col-span-7">
           <p className="eyebrow fade">{profile.name} · Portfolio 2026</p>
-          <h1 id="hero-title" className="display mt-6 text-mega">
+          <h1 id="hero-title" className="display mt-6 text-[clamp(2.75rem,1.2rem+4.9vw,6.4rem)] leading-[0.98]">
             <span className="sr-only">{profile.name} — </span>
             {hero.lines.map((l, i) => (
               <span key={l} className="mask" style={{ ["--i" as string]: i }}>
@@ -52,19 +53,17 @@ export function Hero() {
           </div>
         </div>
 
-        {/* Layered composition: original 3D still life + real portrait + role card */}
+        {/* Layered composition: original 3D still life + toy-race animation + role card */}
         <div className="col-span-4 md:col-span-8 md:col-start-3 lg:col-span-5 lg:col-start-8">
           <HeroDepth>
             <div className="hero-img img-frame relative aspect-[4/5] w-full" data-depth="0.4">
               <Image src="/art/hero.jpg" alt="Original 3D still life: a stack of paper forms, a teal arch, a glass cube with an indigo core and a peach sphere" fill priority sizes="(min-width: 1024px) 38vw, 90vw" className="object-cover" />
               <span className="absolute right-3 top-3 rounded-full bg-white/70 px-3 py-1 text-[0.7rem] font-semibold text-[#20242C] backdrop-blur-md">Original artwork</span>
             </div>
-            <div className="fade absolute -bottom-8 -left-4 w-[42%] sm:-left-10" style={{ ["--i" as string]: 7 }} data-depth="1">
-              <div className="img-frame aspect-[4/5] rotate-[-3deg] ring-4 ring-paper">
-                <Image src={profile.portrait.src} alt={`Portrait of ${profile.name}`} fill sizes="(min-width: 1024px) 16vw, 40vw" className="object-cover object-[50%_25%]" />
-              </div>
+            <div className="fade absolute -bottom-10 -left-4 w-[64%] sm:-left-10" style={{ ["--i" as string]: 7 }} data-depth="1">
+              <ToyRace className="aspect-[4/3] rotate-[-3deg]" />
             </div>
-            <div className="fade card absolute -right-3 top-[58%] w-[62%] p-4 backdrop-blur-xl sm:-right-8 sm:p-5" style={{ ["--i" as string]: 8 }} data-depth="1.6">
+            <div className="fade card absolute -right-3 top-[26%] w-[58%] sm:top-[40%] p-4 backdrop-blur-xl sm:-right-8 sm:p-5" style={{ ["--i" as string]: 8 }} data-depth="1.6">
               <p className="meta text-sage-ink">Currently</p>
               <p className="mt-1.5 text-small font-semibold leading-snug">{profile.role}</p>
               <p className="text-small text-stone">Mattel Indonesia · {profile.location}</p>

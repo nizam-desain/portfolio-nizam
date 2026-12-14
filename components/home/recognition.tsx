@@ -44,7 +44,7 @@ export function Recognition() {
               Outside the brief — <span className="accent-serif text-sage-ink">and on the record.</span>
             </>
           }
-          intro={`${leadership.length} organisational roles and ${awards.length} competition results, each with its original document.`}
+          intro={`${leadership.length} leadership roles and ${awards.length} competition results — each result with its original document.`}
         />
 
         {/* Leadership */}

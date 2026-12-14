@@ -34,10 +34,10 @@ const config: Config = {
         ivory: token("ivory"),
       },
       fontFamily: {
-        display: ["var(--font-serif)", "Georgia", "serif"],
-        sans: ["var(--font-sans)", "ui-sans-serif", "system-ui", "sans-serif"],
-        serif: ["var(--font-serif)", "Georgia", "serif"],
-        mono: ["var(--font-sans)", "ui-sans-serif", "sans-serif"],
+        display: ['"Aptos Display"', "Aptos", "var(--font-sans)", "ui-sans-serif", "system-ui", "sans-serif"],
+        sans: ["Aptos", "var(--font-sans)", "ui-sans-serif", "system-ui", "sans-serif"],
+        serif: ['"Aptos Display"', "Aptos", "var(--font-sans)", "ui-sans-serif", "sans-serif"],
+        mono: ["Aptos", "var(--font-sans)", "ui-sans-serif", "sans-serif"],
       },
       fontSize: {
         "meta": ["0.75rem", { lineHeight: "1.45", letterSpacing: "0.07em" }],
