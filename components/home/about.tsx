@@ -27,9 +27,7 @@ export function About() {
             {about.paragraphs.map((p, i) => (
               <p key={i} className="fade" style={{ ["--i" as string]: i + 2 }}>{p}</p>
             ))}
-            <p className="fade" style={{ ["--i" as string]: 4 }}>
-              Outside the brief I&apos;m drawn to interface design, visual storytelling and how technology changes the way teams work — this site is part of that exploration.
-            </p>
+
           </div>
 
           <blockquote className="fade card mt-10 p-6 md:p-8" style={{ ["--i" as string]: 5 }}>

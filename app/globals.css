@@ -418,6 +418,11 @@
   .card, .img-frame { transition: transform var(--t-slow) var(--ease-out), box-shadow var(--t-slow) var(--ease-out); }
   a:hover > .img-frame, a:focus-visible > .img-frame { transform: translateY(-6px) rotate(-0.6deg); box-shadow: 0 34px 60px -30px rgb(138 97 22 / 0.5); }
 }
+@media (prefers-reduced-motion: no-preference) {
+  .lead-art img { animation: lead-float 9s ease-in-out infinite alternate; transition: transform var(--t-cine) var(--ease-out); }
+  article:hover .lead-art img { animation-play-state: paused; transform: scale(1.08); }
+}
+@keyframes lead-float { from { transform: scale(1.04) translate3d(-1.2%, 0.8%, 0); } to { transform: scale(1.1) translate3d(1.2%, -1%, 0); } }
 @media (prefers-reduced-motion: reduce) {
   .toy-move { display: none; }
   .toy-still { display: inline; }

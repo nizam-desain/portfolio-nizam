@@ -489,6 +489,8 @@ export type Role = {
   summary: string;
   highlights: string[];
   keyResult?: { value: string; label: string };
+  /** Original illustration shown on the role card. */
+  art?: { src: string; alt: string };
 };
 
 export const mattel: Role & { practice: { label: string; text: string }[] } = {
@@ -501,13 +503,11 @@ export const mattel: Role & { practice: { label: string; text: string }[] } = {
   summary:
     "A business-facing functional role, working alongside the technical colleagues who own implementation.",
   highlights: [
-    "Map how business processes and system workflows really run.",
-    "Run stakeholder discussions on operations, needs and constraints.",
-    "Write functional requirements, AS-IS assessments and user documentation, and refine them with stakeholder feedback.",
-    "Validate feasibility and expected behaviour with technical colleagues.",
-    "Test scenarios against agreed business rules.",
-    "Report findings and proposed improvements.",
-    "Explore with developers whether new tools, such as an AI assistant for HR questions, are feasible.",
+    "Map how processes and systems really run.",
+    "Turn stakeholder needs into requirements.",
+    "Test scenarios against business rules.",
+    "Document findings and user guidance.",
+    "Explore new tools, like an HR AI assistant.",
   ],
   practice: [
     { label: "Process analysis", text: "AS-IS and TO-BE workflows, hand-offs, exceptions." },
@@ -546,29 +546,25 @@ export const earlierRoles: Role[] = [
 
 export const leadership: Role[] = [
   {
+    id: "jakarta-mengabdi",
+    organization: "Jakarta Mengabdi — Sapa Kampung 2026",
+    role: "Sponsorship PIC",
+    period: "Feb – Dec 2026",
+    location: "Pulau Pramuka, Thousand Islands",
+    summary: "Led sponsorship outreach for a community development programme on Pulau Pramuka.",
+    keyResult: { value: "IDR 90M", label: "sponsorship secured" },
+    highlights: ["Led outreach, proposals and negotiations, working with IKA Universitas Airlangga."],
+    art: { src: "/art/lead-island.jpg", alt: "Original 3D illustration: a small tropical island with palm trees, village houses, a pier and a boat" },
+  },
+  {
     id: "martech-hackathon",
     organization: "1engage.ai Martech Hackathon",
     role: "Team Lead",
     period: "Dec 2026",
     location: "Indonesia",
     summary: "Leading a five-person team designing a WhatsApp wellness companion for a partner brand.",
-    highlights: [
-      "Designing a WhatsApp assistant for product questions and personalised follow-ups; mapped gaps in consultation access.",
-      "Outlined how the assistant answers from a curated knowledge base of approved product information; organised team tasks in Jira.",
-    ],
-  },
-  {
-    id: "jakarta-mengabdi",
-    organization: "Jakarta Mengabdi — Sapa Kampung 2026",
-    role: "Sponsorship PIC",
-    period: "Feb – Dec 2026",
-    location: "Pulau Pramuka & Pulau Tidung",
-    summary: "Led sponsorship outreach for a community development programme in the Thousand Islands.",
-    keyResult: { value: "IDR 90M", label: "total sponsorship revenue secured by the programme" },
-    highlights: [
-      "Led sponsorship outreach, proposal development and negotiations for a programme that secured IDR 90 million in total sponsorship revenue.",
-      "Coordinated with IKA Universitas Airlangga and the organising committees to support activities on Pulau Pramuka and Pulau Tidung.",
-    ],
+    highlights: ["Leading five people on a chat assistant that answers from approved product knowledge."],
+    art: { src: "/art/lead-hackathon.jpg", alt: "Original 3D illustration: a phone with chat bubbles, leaves and gold accents" },
   },
   {
     id: "purd",
@@ -577,11 +573,8 @@ export const leadership: Role[] = [
     period: "Apr – May 2026",
     location: "Cikarang",
     summary: "Managed the organisation's finances and external communications for its programmes.",
-    highlights: [
-      "Managed budgeting, financial reporting and operational cash flow.",
-      "Prepared financial documentation to support organisational decisions.",
-      "Coordinated external communications and partnership activities with internal committees.",
-    ],
+    highlights: ["Ran the budget, cash flow and reports, plus partner communications."],
+    art: { src: "/art/lead-treasury.jpg", alt: "Original 3D illustration: stacked game blocks, coin stacks and a ledger" },
   },
 ];
 
