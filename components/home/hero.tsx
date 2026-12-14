@@ -1,4 +1,3 @@
-import Image from "next/image";
 import { hero, profile } from "@/data/content";
 import { HeroDepth } from "@/components/home/hero-depth";
 import { ArrowDown } from "@/components/ui/glyphs";
@@ -53,15 +52,11 @@ export function Hero() {
           </div>
         </div>
 
-        {/* Layered composition: original 3D still life + toy-race animation + role card */}
+        {/* Layered composition: toy-race animation + role card */}
         <div className="col-span-4 md:col-span-8 md:col-start-3 lg:col-span-5 lg:col-start-8">
           <HeroDepth>
-            <div className="hero-img img-frame relative aspect-[4/5] w-full" data-depth="0.4">
-              <Image src="/art/hero-lux.jpg" alt="Original 3D still life: two headless dress forms on a black velvet podium — a black tuxedo with gold lapels and a champagne gown with a black cape — before an art-deco gold fan, with a gold-ribboned gift box, a crystal cube and pearls" fill priority sizes="(min-width: 1024px) 38vw, 90vw" className="object-cover" />
-              <span className="absolute left-3 top-3 rounded-full bg-white/75 px-3 py-1 text-[0.7rem] font-semibold text-[#20242C] backdrop-blur-md">Original artwork</span>
-            </div>
-            <div className="fade absolute -bottom-10 -left-4 w-[64%] sm:-left-10" style={{ ["--i" as string]: 7 }} data-depth="1">
-              <ToyRace className="aspect-[4/3] rotate-[-3deg]" />
+            <div className="hero-img relative aspect-[4/5] w-full" data-depth="0.4">
+              <ToyRace tall className="h-full w-full" />
             </div>
             <div className="fade card absolute -right-3 top-[3%] hidden w-[58%] sm:top-[4%] sm:block p-4 backdrop-blur-xl sm:-right-8 sm:p-5" style={{ ["--i" as string]: 8 }} data-depth="1.6">
               <p className="meta text-sage-ink">Currently</p>

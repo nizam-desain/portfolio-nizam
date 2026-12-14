@@ -35,10 +35,11 @@ function Sparkle({ x, y, s, d, c }: { x: number; y: number; s: number; d: number
   );
 }
 
-export function ToyRace({ className = "" }: { className?: string }) {
+export function ToyRace({ className = "", tall = false }: { className?: string; tall?: boolean }) {
+  const top = tall ? -200 : 0;
   return (
     <div className={`toy-card relative overflow-hidden ${className}`}>
-      <svg viewBox="0 0 400 300" className="block h-full w-full" role="img" aria-label="Animated illustration: two toy race cars loop an orange track beside a gold trophy">
+      <svg viewBox={`0 ${top} 400 ${300 - top}`} preserveAspectRatio="xMidYMid slice" className="block h-full w-full" role="img" aria-label="Animated illustration: two toy race cars loop an orange track beside a gold trophy">
         <defs>
           <radialGradient id="toy-bg" cx="70%" cy="20%" r="95%">
             <stop offset="0" stopColor="#1F2E4D" />
@@ -50,21 +51,22 @@ export function ToyRace({ className = "" }: { className?: string }) {
             <stop offset="1" stopColor="#B8892F" />
           </linearGradient>
         </defs>
-        <rect width="400" height="300" fill="url(#toy-bg)" />
+        <rect y={top} width="400" height={300 - top} fill="url(#toy-bg)" />
         {/* sunburst */}
-        <g opacity="0.16" className="toy-spin" style={{ transformOrigin: "300px 70px" }}>
+        <g opacity="0.16" className="toy-spin" style={{ transformOrigin: tall ? "200px 40px" : "300px 70px" }}>
           {Array.from({ length: 12 }, (_, i) => (
-            <path key={i} d="M300 70 L292 -60 L308 -60 Z" fill="#D7B06A" transform={`rotate(${i * 30} 300 70)`} />
+            <path key={i} d={tall ? "M200 40 L190 -260 L210 -260 Z" : "M300 70 L292 -60 L308 -60 Z"} fill="#D7B06A" transform={tall ? `rotate(${i * 30} 200 40)` : `rotate(${i * 30} 300 70)`} />
           ))}
         </g>
         {/* glossy heart */}
-        <g className="toy-bob" style={{ transformOrigin: "64px 70px" }}>
+        <g className="toy-bob" style={{ transformOrigin: "64px 70px" }} transform={tall ? "translate(70 -170) scale(1.6)" : undefined}>
           <path d="M44 40 H84 V52 C84 66 76 76 64 78 C52 76 44 66 44 52 Z" fill="url(#toy-heart)" />
           <path d="M44 46 C34 46 32 60 46 64 M84 46 C94 46 96 60 82 64" stroke="#D7B06A" strokeWidth="4" fill="none" strokeLinecap="round" />
           <rect x="60" y="78" width="8" height="10" fill="#B8892F" />
           <rect x="50" y="88" width="28" height="7" rx="2" fill="#D7B06A" />
           <path d="M52 46 C53 56 56 62 60 66" stroke="#fff" strokeWidth="2.5" strokeLinecap="round" fill="none" opacity="0.7" />
         </g>
+        <g transform={tall ? "translate(-40 -70) scale(1.22)" : undefined}>
         {/* track: shadow, body, lane dashes */}
         <path d={TRACK} fill="none" stroke="#B4410E" strokeWidth="20" strokeLinecap="round" opacity="0.35" transform="translate(0 6)" />
         <path d={TRACK} fill="none" stroke="#FF6A13" strokeWidth="18" strokeLinecap="round" />
@@ -85,13 +87,23 @@ export function ToyRace({ className = "" }: { className?: string }) {
           <g transform="translate(96 228)"><Car body="#D7B06A" stripe="#0E1A2B" num="07" /></g>
           <g transform="translate(330 228)"><Car body="#2563EB" stripe="#F3DDA6" num="24" /></g>
         </g>
+        </g>
         <Sparkle x={330} y={150} s={11} d={0} c="#fff" />
         <Sparkle x={110} y={150} s={8} d={0.6} c="#D7B06A" />
         <Sparkle x={200} y={40} s={9} d={1.1} c="#F3DDA6" />
         <Sparkle x={366} y={46} s={6} d={1.7} c="#fff" />
         <Sparkle x={36} y={190} s={6} d={0.3} c="#7FA2FF" />
+        {tall ? (
+          <>
+            <Sparkle x={300} y={-120} s={12} d={0.9} c="#F3DDA6" />
+            <Sparkle x={60} y={-20} s={9} d={1.4} c="#fff" />
+            <Sparkle x={250} y={-30} s={7} d={0.2} c="#D7B06A" />
+            <Sparkle x={350} y={-170} s={6} d={1.9} c="#7FA2FF" />
+            <Sparkle x={40} y={-150} s={6} d={0.7} c="#D7B06A" />
+          </>
+        ) : null}
       </svg>
-      <span className="absolute right-3 top-3 rounded-full border border-[#D7B06A]/60 bg-[#0E1A2B]/70 px-3 py-1 text-[0.7rem] font-bold text-[#F3DDA6] backdrop-blur-md">Original animation</span>
+      <span className={`absolute ${tall ? "left-3" : "right-3"} top-3 rounded-full border border-[#D7B06A]/60 bg-[#0E1A2B]/70 px-3 py-1 text-[0.7rem] font-bold text-[#F3DDA6] backdrop-blur-md`}>Original animation</span>
     </div>
   );
 }
