@@ -203,7 +203,7 @@ export const work: Work[] = [
     organization: "Mattel Indonesia",
     role: "Functional analyst",
     period: "Sep – Nov 2026",
-    status: "Documented & developer-tested",
+    status: "Completed · Developer-tested",
     evidence: "confirmed",
     motif: "gate",
     facts: [
@@ -247,7 +247,8 @@ export const work: Work[] = [
       "Five approval scenarios verified in developer testing",
       "Director-level AS-IS vs TO-BE presentation",
     ],
-    proposed: ["User acceptance testing"],
+    proposedTitle: "Separate from this scope",
+    proposed: ["User acceptance testing by the business"],
     limits: "Developer testing only, not UAT. Item tiers and roles are shown generically.",
     skills: ["AS-IS / TO-BE", "Business rules", "Use case & DFD", "ERD", "Scenario testing"],
     confidential: true,
@@ -489,6 +490,8 @@ export type Role = {
   summary: string;
   highlights: string[];
   keyResult?: { value: string; label: string };
+  /** Original illustration shown on the role card. */
+  art?: { src: string; alt: string };
 };
 
 export const mattel: Role & { practice: { label: string; text: string }[] } = {
@@ -501,12 +504,11 @@ export const mattel: Role & { practice: { label: string; text: string }[] } = {
   summary:
     "A business-facing functional role, working alongside the technical colleagues who own implementation.",
   highlights: [
-    "Map how business processes and system workflows really run.",
-    "Run stakeholder discussions on operations, needs and constraints.",
-    "Write functional requirements, AS-IS assessments and user documentation, and refine them with stakeholder feedback.",
-    "Validate feasibility and expected behaviour with technical colleagues.",
-    "Test scenarios against agreed business rules.",
-    "Report findings and proposed improvements.",
+    "Map how processes and systems really run.",
+    "Turn stakeholder needs into requirements.",
+    "Test scenarios against business rules.",
+    "Document findings and user guidance.",
+    "Explore new tools, like an HR AI assistant.",
   ],
   practice: [
     { label: "Process analysis", text: "AS-IS and TO-BE workflows, hand-offs, exceptions." },
@@ -548,15 +550,22 @@ export const leadership: Role[] = [
     id: "jakarta-mengabdi",
     organization: "Jakarta Mengabdi — Sapa Kampung 2026",
     role: "Sponsorship PIC",
-    period: "Feb 2026 – present",
-    location: "Pulau Pramuka & Pulau Tidung",
-    summary: "Led sponsorship acquisition for a community development programme in the Thousand Islands.",
-    keyResult: { value: "IDR 30M", label: "sponsorship secured from IKA Universitas Airlangga" },
-    highlights: [
-      "Secured IDR 30 million in sponsorship from IKA Universitas Airlangga (IKA UNAIR) through partnership development and negotiation.",
-      "Owned the process end to end — research, proposal, presentation, negotiation and partnership execution.",
-      "Coordinated committees and external partners so sponsorship deliverables matched programme operations.",
-    ],
+    period: "Feb – Dec 2026",
+    location: "Pulau Pramuka, Thousand Islands",
+    summary: "Led sponsorship outreach for a community development programme on Pulau Pramuka.",
+    keyResult: { value: "IDR 90M", label: "sponsorship secured" },
+    highlights: ["Led outreach, proposals and negotiations, working with IKA Universitas Airlangga."],
+    art: { src: "/art/lead-island.jpg", alt: "Original 3D illustration: a small tropical island with palm trees, village houses, a pier and a boat" },
+  },
+  {
+    id: "martech-hackathon",
+    organization: "1engage.ai Martech Hackathon",
+    role: "Team Lead",
+    period: "Dec 2026",
+    location: "Indonesia",
+    summary: "Leading a five-person team designing a WhatsApp wellness companion for a partner brand.",
+    highlights: ["Leading five people on a chat assistant that answers from approved product knowledge."],
+    art: { src: "/art/lead-hackathon.jpg", alt: "Original 3D illustration: a phone with chat bubbles, leaves and gold accents" },
   },
   {
     id: "purd",
@@ -565,11 +574,8 @@ export const leadership: Role[] = [
     period: "Apr – May 2026",
     location: "Cikarang",
     summary: "Managed the organisation's finances and external communications for its programmes.",
-    highlights: [
-      "Managed budgeting, financial reporting and operational cash flow.",
-      "Prepared financial documentation to support organisational decisions.",
-      "Coordinated external communications and partnership activities with internal committees.",
-    ],
+    highlights: ["Ran the budget, cash flow and reports, plus partner communications."],
+    art: { src: "/art/lead-treasury.jpg", alt: "Original 3D illustration: stacked game blocks, coin stacks and a ledger" },
   },
 ];
 

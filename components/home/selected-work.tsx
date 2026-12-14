@@ -41,7 +41,7 @@ function Text({ w, big = true }: { w: Work; big?: boolean }) {
       <div className="fade"><Meta w={w} /></div>
       <h3 className={cn("display fade mt-4", big ? "text-h2" : "text-h3")} style={{ ["--i" as string]: 1 }}>
         <Link href={`/work/${w.slug}`} className="transition-colors duration-base hover:text-sage-ink">
-          {w.title}
+          {w.title.replace(/\u2011/g, "-")}
         </Link>
       </h3>
       <p className="fade mt-4 max-w-md text-graphite" style={{ ["--i" as string]: 2 }}>{w.line}</p>

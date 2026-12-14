@@ -1,13 +1,42 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AnimatePresence } from "framer-motion";
 import { awards, leadership, type Award } from "@/data/content";
 import { SectionHead } from "@/components/ui/section-head";
 import { Lightbox, type LightboxItem } from "@/components/ui/lightbox";
 import { Arrow, Plus } from "@/components/ui/glyphs";
 import { cn } from "@/lib/utils";
+
+/** Counts the numeric part of a value like "IDR 90M" up from zero when it scrolls into view. */
+function CountUp({ value }: { value: string }) {
+  const m = value.match(/^(\D*)(\d+(?:\.\d+)?)(.*)$/);
+  const ref = useRef<HTMLSpanElement>(null);
+  const [n, setN] = useState(m ? 0 : NaN);
+  useEffect(() => {
+    if (!m) return;
+    const target = parseFloat(m[2]);
+    const el = ref.current;
+    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) { setN(target); return; }
+    let raf = 0;
+    const io = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return;
+      io.disconnect();
+      const t0 = performance.now();
+      const tick = (t: number) => { const k = Math.min(1, (t - t0) / 1400); setN(Math.round(target * (1 - Math.pow(1 - k, 3)))); if (k < 1) raf = requestAnimationFrame(tick); };
+      raf = requestAnimationFrame(tick);
+    }, { threshold: 0.4 });
+    io.observe(el);
+    return () => { io.disconnect(); cancelAnimationFrame(raf); };
+  }, [value]); // eslint-disable-line react-hooks/exhaustive-deps
+  if (!m) return <>{value}</>;
+  return (
+    <span ref={ref} aria-label={value}>
+      <span aria-hidden>{m[1]}{n}{m[3]}</span>
+    </span>
+  );
+}
 
 const toItems = (a: Award): LightboxItem[] =>
   a.images.map((img, i) => ({
@@ -44,22 +73,27 @@ export function Recognition() {
               Outside the brief — <span className="accent-serif text-sage-ink">and on the record.</span>
             </>
           }
-          intro={`${leadership.length} organisational roles and ${awards.length} competition results, each with its original document.`}
+          intro={`${leadership.length} leadership roles · ${awards.length} competition results`}
         />
 
         {/* Leadership */}
-        <div className="mt-14 grid gap-5 lg:grid-cols-[1.25fr_1fr]">
+        <div className="mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {leadership.map((r, i) => (
             <article
               key={r.id}
               className={cn("relative overflow-hidden rounded-frame-lg p-6 sm:p-9", i === 0 ? "band-night text-ivory" : "card")}
               data-reveal
             >
-              {i === 0 ? <div aria-hidden className="glow pointer-events-none absolute -right-20 -top-24 h-72 w-72 rounded-full bg-[radial-gradient(closest-side,rgb(117_212_197/0.35),transparent)]" /> : null}
-              <p className={cn("fade text-small font-semibold", i === 0 ? "text-teal" : "text-sage-ink")}>
+              {i === 0 ? <div aria-hidden className="glow pointer-events-none absolute -right-20 -top-24 h-72 w-72 rounded-full bg-[radial-gradient(closest-side,rgb(215_176_106/0.35),transparent)]" /> : null}
+              {r.art ? (
+                <div className="lead-art fade relative -mx-2 mb-6 aspect-[16/10] overflow-hidden rounded-[22px] sm:-mx-3">
+                  <Image src={r.art.src} alt={r.art.alt} fill sizes="(min-width: 1024px) 40vw, 90vw" className="object-cover" />
+                </div>
+              ) : null}
+              <p className={cn("fade text-small font-semibold", i === 0 ? "text-[#E8C982]" : "text-sage-ink")}>
                 {r.role} · {r.period}
               </p>
-              <h3 className="display fade mt-3 text-h2" style={{ ["--i" as string]: 1 }}>
+              <h3 className="display fade mt-3 text-h3" style={{ ["--i" as string]: 1 }}>
                 {r.organization}
               </h3>
               <p className={cn("fade mt-1 text-small", i === 0 ? "text-ivory/70" : "text-stone")} style={{ ["--i" as string]: 1 }}>
@@ -67,14 +101,14 @@ export function Recognition() {
               </p>
               {r.keyResult ? (
                 <p className="fade mt-8 flex flex-wrap items-end gap-x-4 gap-y-1" style={{ ["--i" as string]: 2 }}>
-                  <span className="display text-[clamp(3.25rem,2rem+4vw,5.5rem)] leading-[0.9] text-gradient">{r.keyResult.value}</span>
+                  <span className="display text-[clamp(3rem,2rem+3vw,4.5rem)] leading-[0.9] text-gradient"><CountUp value={r.keyResult.value} /></span>
                   <span className={cn("pb-2 text-small", i === 0 ? "text-ivory/80" : "text-stone")}>{r.keyResult.label}</span>
                 </p>
               ) : null}
               <ul className={cn("fade mt-6 space-y-2.5 text-small", i === 0 ? "text-ivory/85" : "text-graphite")} style={{ ["--i" as string]: 3 }}>
                 {r.highlights.map((h) => (
                   <li key={h} className="flex gap-3">
-                    <span aria-hidden className={cn("mt-[0.55em] h-1.5 w-1.5 shrink-0 rounded-full", i === 0 ? "bg-teal" : "bg-oxide")} />
+                    <span aria-hidden className={cn("mt-[0.55em] h-1.5 w-1.5 shrink-0 rounded-full", i === 0 ? "bg-[#E8C982]" : "bg-oxide")} />
                     {h}
                   </li>
                 ))}
