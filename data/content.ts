@@ -203,7 +203,7 @@ export const work: Work[] = [
     organization: "Mattel Indonesia",
     role: "Functional analyst",
     period: "Sep – Nov 2026",
-    status: "Documented & developer-tested",
+    status: "Completed · Developer-tested",
     evidence: "confirmed",
     motif: "gate",
     facts: [
@@ -247,7 +247,8 @@ export const work: Work[] = [
       "Five approval scenarios verified in developer testing",
       "Director-level AS-IS vs TO-BE presentation",
     ],
-    proposed: ["User acceptance testing"],
+    proposedTitle: "Separate from this scope",
+    proposed: ["User acceptance testing by the business"],
     limits: "Developer testing only, not UAT. Item tiers and roles are shown generically.",
     skills: ["AS-IS / TO-BE", "Business rules", "Use case & DFD", "ERD", "Scenario testing"],
     confidential: true,
