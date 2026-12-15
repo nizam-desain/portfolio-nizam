@@ -233,6 +233,7 @@ export const work: Work[] = [
     ],
     cover: art("approval-cover"),
     tint: "lav",
+    insight: "The fix wasn't more approvers. It was letting each approver decide only the items within their authority.",
     // The earlier mockups (approval-mail, mock-approval-mail) named approval roles on screen; they are
     // kept in /public but no longer shown. The case study uses a generic, HTML conceptual view instead.
     outcomes: [

@@ -9,12 +9,13 @@ const config: Config = {
   content: ["./app/**/*.{ts,tsx}", "./components/**/*.{ts,tsx}", "./data/**/*.{ts,tsx}"],
   theme: {
     screens: {
-      sm: "480px",
-      md: "768px",
-      lg: "1024px",
-      xl: "1280px",
-      "2xl": "1600px",
-      "3xl": "2200px",
+      // em, so layouts follow the browser's font-size setting (1em = 16px by default)
+      sm: "30em",
+      md: "48em",
+      lg: "64em",
+      xl: "80em",
+      "2xl": "100em",
+      "3xl": "137.5em",
     },
     extend: {
       colors: {

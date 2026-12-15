@@ -444,7 +444,7 @@ function OjtManual() {
             <ol className="mt-3 grid grid-cols-2 gap-1.5">
               {(list as string[]).map((l, n) => (
                 <li key={l} className={cn("flex items-baseline gap-2 border px-2.5 py-2 text-small", tone === "oxide" ? "border-oxide/40" : "border-line/25", (l === "Revision & resubmission" || l === "Workflow progress") && "border-sage-ink bg-sage text-[#14202b]")}>
-                  <span className="meta text-stone">{String(n + 1).padStart(2, "0")}</span>
+                  <span className={cn("meta", l === "Revision & resubmission" || l === "Workflow progress" ? "text-[#14202b]/75" : "text-stone")}>{String(n + 1).padStart(2, "0")}</span>
                   {l}
                 </li>
               ))}

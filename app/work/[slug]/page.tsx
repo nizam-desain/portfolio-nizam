@@ -167,10 +167,19 @@ function Lesson({ e }: { e: Editorial }) {
 function foodChapters(w: Work, e: Editorial): Chapter[] {
   const ch = w.chapters!;
   return [
-    { id: "context", title: "Business context", body: <P>{e.context}</P> },
+    {
+      id: "context",
+      title: "Business context",
+      body: (
+        <>
+          <P>{e.context}</P>
+          <P>{w.line}</P>
+        </>
+      ),
+    },
     {
       id: "investigation",
-      title: "Problem investigation",
+      title: ch[0].title,
       body: (
         <>
           <P>{ch[0].text}</P>
@@ -196,7 +205,7 @@ function foodChapters(w: Work, e: Editorial): Chapter[] {
     { id: "contribution", title: "My contribution", body: <Contribution e={e} /> },
     {
       id: "validation",
-      title: "Functional validation",
+      title: ch[4].title,
       body: (
         <>
           <P>{ch[4].text}</P>
@@ -215,10 +224,20 @@ function foodChapters(w: Work, e: Editorial): Chapter[] {
 function approvalChapters(w: Work, e: Editorial): Chapter[] {
   const ch = w.chapters!;
   return [
-    { id: "context", title: "Business context", body: <P>{e.context}</P> },
+    {
+      id: "context",
+      title: "Business context",
+      body: (
+        <>
+          <P>{e.context}</P>
+          <P>{w.line}</P>
+          {w.insight ? <p className="stand">{w.insight}</p> : null}
+        </>
+      ),
+    },
     {
       id: "existing",
-      title: "Existing workflow",
+      title: ch[0].title,
       body: (
         <>
           <P>{ch[0].text}</P>
@@ -228,7 +247,7 @@ function approvalChapters(w: Work, e: Editorial): Chapter[] {
     },
     {
       id: "investigation",
-      title: "Problem investigation",
+      title: ch[1].title,
       body: (
         <>
           <P>{ch[1].text}</P>
@@ -240,13 +259,21 @@ function approvalChapters(w: Work, e: Editorial): Chapter[] {
     { id: "contribution", title: "My contribution", body: <Contribution e={e} /> },
     {
       id: "proposed",
-      title: "Proposed workflow",
+      title: ch[2].title,
       body: (
         <>
           <P>{ch[2].text}</P>
           <V k={ch[2].visual} />
           <P>Approvers can review relevant request information, while approval and rejection actions are restricted to the items within their assigned authority.</P>
           <ApproverView />
+        </>
+      ),
+    },
+    {
+      id: "rejections",
+      title: ch[3].title,
+      body: (
+        <>
           <P>{ch[3].text}</P>
           <RejectionDemo />
         </>

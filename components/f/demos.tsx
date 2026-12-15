@@ -177,9 +177,9 @@ export function ConcurrentScenario() {
         ))}
       </ol>
       <div aria-live="polite" data-sc-body>
-        <h4>
+        <h3 className="demo-h">
           Step {i + 1} of 5: {STEPS[i]}
-        </h4>
+        </h3>
         {body}
         <p className="inv">
           Bowls left: <b>{i >= 2 ? 0 : 1}</b> · First to finish: Customer {f}
