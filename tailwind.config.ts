@@ -34,13 +34,13 @@ const config: Config = {
         ivory: token("ivory"),
       },
       fontFamily: {
-        display: ['"Aptos Display"', "Aptos", "var(--font-sans)", "ui-sans-serif", "system-ui", "sans-serif"],
-        sans: ["Aptos", "var(--font-sans)", "ui-sans-serif", "system-ui", "sans-serif"],
-        serif: ['"Aptos Display"', "Aptos", "var(--font-sans)", "ui-sans-serif", "sans-serif"],
-        mono: ["Aptos", "var(--font-sans)", "ui-sans-serif", "sans-serif"],
+        display: ["var(--font-serif)", "Georgia", "serif"],
+        sans: ["var(--font-sans)", "system-ui", "sans-serif"],
+        serif: ["var(--font-serif)", "Georgia", "serif"],
+        mono: ["var(--font-sans)", "system-ui", "sans-serif"],
       },
       fontSize: {
-        "meta": ["0.75rem", { lineHeight: "1.45", letterSpacing: "0.07em" }],
+        "meta": ["0.8125rem", { lineHeight: "1.4", letterSpacing: "0.02em" }],
         "small": ["0.875rem", { lineHeight: "1.55" }],
         "body": ["clamp(1rem, 0.97rem + 0.15vw, 1.0625rem)", { lineHeight: "1.7" }],
         "lead": ["clamp(1.125rem, 1.04rem + 0.4vw, 1.35rem)", { lineHeight: "1.55" }],
@@ -70,8 +70,12 @@ const config: Config = {
       },
       borderRadius: {
         hair: "2px",
-        frame: "var(--radius)",
-        "frame-lg": "var(--radius-lg)",
+        frame: "2px",
+        "frame-lg": "2px",
+        // Design F: square, editorial corners. Pills stay pills.
+        lg: "3px",
+        xl: "3px",
+        "2xl": "4px",
       },
     },
   },

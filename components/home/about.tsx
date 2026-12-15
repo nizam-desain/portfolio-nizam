@@ -1,48 +1,62 @@
-import Image from "next/image";
-import { about, profile, education } from "@/data/content";
-import { Parallax } from "@/components/ui/parallax";
+import Link from "next/link";
+import { about, capabilities, education, toolkit } from "@/data/content";
+import { howIWork } from "@/data/editorial";
 
 export function About() {
   return (
-    <section id="about" aria-labelledby="about-title" className="tone-peach overflow-x-clip py-section">
-      <div className="frame grid-12 items-center gap-y-14">
-        <figure className="col-span-4 md:col-span-5" data-reveal>
-          <div className="relative mx-auto max-w-md">
-            <div aria-hidden className="absolute -inset-4 -z-0 rotate-[3deg] rounded-[36px] bg-gradient-to-br from-[rgb(var(--lav)/0.55)] via-[rgb(var(--oxide)/0.25)] to-[rgb(var(--teal)/0.45)]" />
-            <div className="img-frame reveal-img relative aspect-[4/5]">
-              <Parallax range={22} className="absolute inset-0">
-                <Image src={profile.portrait.src} alt={`Portrait of ${profile.name}`} fill sizes="(min-width: 768px) 36vw, 90vw" className="scale-[1.08] object-cover object-[50%_28%]" quality={85} />
-              </Parallax>
-            </div>
-          </div>
-          <figcaption className="mt-6 text-center text-small text-stone">{profile.name} · {profile.location}</figcaption>
-        </figure>
-
-        <div className="col-span-4 md:col-span-6 md:col-start-7" data-reveal>
-          <p className="eyebrow fade">About</p>
-          <h2 id="about-title" className="display fade mt-4 text-h1" style={{ ["--i" as string]: 1 }}>
-            I like understanding how things <span className="accent-serif text-sage-ink">really</span> work — then making them clearer.
+    <section className="sec" id="about" aria-labelledby="about-h">
+      <div className="wrap">
+        <header className="sh">
+          <h2 className="h2" id="about-h">
+            About
           </h2>
-          <div className="mt-8 space-y-4 text-lead text-graphite">
-            {about.paragraphs.map((p, i) => (
-              <p key={i} className="fade" style={{ ["--i" as string]: i + 2 }}>{p}</p>
+        </header>
+        <div className="about">
+          <div>
+            <p className="first">{about.lead}</p>
+            {about.paragraphs.map((p) => (
+              <p key={p}>{p}</p>
             ))}
-
-          </div>
-
-          <blockquote className="fade card mt-10 p-6 md:p-8" style={{ ["--i" as string]: 5 }}>
-            <p className="text-small font-semibold text-oxide">A working principle</p>
-            <p className="display mt-2 text-h3">“{about.principle}”</p>
-          </blockquote>
-
-          <dl className="mt-8 grid gap-3 sm:grid-cols-2">
-            {[...about.facts.slice(0, 4), { label: "Coursework", value: education.details[2].value }].map((f, i) => (
-              <div key={f.label} className="fade rounded-2xl bg-card/70 p-4 backdrop-blur" style={{ ["--i" as string]: i }}>
-                <dt className="text-small font-semibold text-sage-ink">{f.label}</dt>
-                <dd className="mt-1 text-small">{f.value}</dd>
+            <p className="mut" style={{ fontSize: "0.9375rem" }}>
+              {education.details[0].value.replace(" (ERP)", "")} concentration · {education.details[1].value}
+            </p>
+            <details className="dis caps">
+              <summary>Capabilities and toolkit</summary>
+              <div className="bd">
+                {capabilities.map((c) => (
+                  <div key={c.title}>
+                    <h4>{c.title}</h4>
+                    <ul>
+                      {c.items.map((it) => (
+                        <li key={it.t}>
+                          {it.t} <small>· {it.b}</small>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+                <p className="mut" style={{ gridColumn: "1 / -1", fontSize: "0.9375rem", margin: 0 }}>
+                  Supporting tools: {toolkit.join(" · ")}
+                </p>
               </div>
-            ))}
-          </dl>
+            </details>
+          </div>
+          <div>
+            <h3 className="lab">How I work</h3>
+            <ol className="how">
+              {howIWork.map((s) => (
+                <li key={s.t}>
+                  <b>{s.t}</b>
+                  <span>
+                    {s.d} ·{" "}
+                    <Link className="tl" style={{ minHeight: "1.5rem" }} href={`/work/${s.slug}`}>
+                      {s.p}
+                    </Link>
+                  </span>
+                </li>
+              ))}
+            </ol>
+          </div>
         </div>
       </div>
     </section>

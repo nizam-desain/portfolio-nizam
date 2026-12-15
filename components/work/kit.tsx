@@ -26,7 +26,7 @@ export function Node({
   className?: string;
 }) {
   const t = {
-    plain: "border-line/25 bg-card text-ink shadow-[0_6px_16px_-12px_rgb(var(--shadow)/0.35)]",
+    plain: "border-line/25 bg-card text-ink",
     ink: "border-transparent bg-ink text-paper",
     sage: "border-transparent bg-sage text-[#14202b]",
     oxide: "border-oxide bg-oxide text-paper",
@@ -47,7 +47,7 @@ export function Node({
         ) : null}
         <span>{label}</span>
       </div>
-      {note ? <span className="mt-1.5 text-[0.75rem] leading-snug text-stone">{note}</span> : null}
+      {note ? <span className="mt-1.5 text-meta font-normal leading-snug text-stone">{note}</span> : null}
     </div>
   );
 }
@@ -59,7 +59,7 @@ export function Conn({ tone = "ink", broken = false }: { tone?: "ink" | "oxide" 
     <span aria-hidden className="relative flex shrink-0 items-center justify-center self-center py-1 md:mt-5 md:w-8 md:py-0 lg:w-10">
       <span className={cn("block h-6 w-px md:h-px md:w-full", c, broken && "opacity-40 [background:repeating-linear-gradient(currentColor_0_3px,transparent_3px_6px)] md:[background:repeating-linear-gradient(90deg,currentColor_0_3px,transparent_3px_6px)]")} />
       <span className={cn("absolute bottom-0 block h-0 w-0 border-x-[4px] border-t-[6px] border-x-transparent md:bottom-auto md:right-0 md:border-y-[4px] md:border-l-[6px] md:border-r-0 md:border-y-transparent md:border-t-transparent", tone === "oxide" ? "border-t-oxide md:border-l-oxide" : tone === "sage" ? "border-t-sage-ink md:border-l-sage-ink" : "border-t-ink md:border-l-ink")} />
-      {broken ? <span className="absolute grid h-4 w-4 place-items-center bg-paper font-mono text-[0.8rem] leading-none text-oxide">×</span> : null}
+      {broken ? <span className="absolute grid h-4 w-4 place-items-center bg-paper text-small leading-none text-oxide">×</span> : null}
     </span>
   );
 }

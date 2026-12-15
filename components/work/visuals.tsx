@@ -230,11 +230,11 @@ function FoodTests() {
               <p className="meta text-stone">Scenario {String.fromCharCode(65 + n)}</p>
               <p className="display mt-1 text-[1.35rem] leading-tight">{x.t}</p>
               <div aria-hidden className="mt-3 flex items-center gap-2">
-                <span className="grid h-8 w-8 place-items-center rounded-full bg-sage-ink text-[0.7rem] font-semibold text-white">C1</span>
+                <span className="grid h-8 w-8 place-items-center rounded-full bg-sage-ink text-meta font-semibold text-paper">C1</span>
                 <span className="h-px w-6 bg-ink/40" />
-                <span className="rounded-lg border border-ink px-2 py-1 text-[0.72rem] font-semibold">{n === 0 ? "1 left" : "Limited + available"}</span>
+                <span className="rounded-lg border border-ink px-2 py-1 text-meta font-semibold">{n === 0 ? "1 left" : "Limited + available"}</span>
                 <span className="h-px w-6 bg-ink/40" />
-                <span className="grid h-8 w-8 place-items-center rounded-full border border-dashed border-ink/60 text-[0.7rem] font-semibold text-stone">C2</span>
+                <span className="grid h-8 w-8 place-items-center rounded-full border border-dashed border-ink/60 text-meta font-semibold text-stone">C2</span>
               </div>
               <p className="mt-3 text-small text-stone">{x.d}</p>
               <p className="mt-2 flex items-center gap-2 text-small font-medium">
@@ -262,14 +262,14 @@ function GtrAsis() {
         <Conn />
         <Node n={2} role="Reviewer 1" label="Approve / reject all" shape="diamond" />
         <Conn />
-        <Node n={3} role="Director" label="Approve / reject all" shape="diamond" />
+        <Node n={3} role="Reviewer 2" label="Approve / reject all" shape="diamond" />
         <Conn />
         <Node n={4} role="Fulfilment" label="Approve / reject all, then process" shape="diamond" tone="oxide" />
         <Conn />
         <Node n={5} role="Requester" label="Delivered" tone="ink" />
       </Chain>
       <p className="fade mt-8 flex items-center gap-3 border-t border-oxide pt-3 text-small text-oxide" style={i(6)}>
-        <span aria-hidden className="font-mono">×</span> Any rejection ends the whole request · stock restored
+        <span aria-hidden>×</span> Any rejection ends the whole request · stock restored
       </p>
       <Legend items={[{ swatch: Sw.diamond, label: "Decision on the whole request" }, { swatch: Sw.oxide, label: "Pain point" }]} />
     </Plate>
@@ -313,12 +313,12 @@ function GtrPains() {
 
 function GtrTobe() {
   const branches = [
-    { k: "Standard items only", who: "Manager decides", fyi: "Director informed" },
-    { k: "High-value items only", who: "Director decides", fyi: "Manager informed" },
-    { k: "Mixed request", who: "Manager, then Director", fyi: "each decides own tier" },
+    { k: "Tier 1 items only", who: "Tier 1 approver decides", fyi: "Tier 2 approver informed" },
+    { k: "Tier 2 items only", who: "Tier 2 approver decides", fyi: "Tier 1 approver informed" },
+    { k: "Mixed request", who: "Tier 1, then tier 2 approver", fyi: "each decides the items in their tier" },
   ];
   return (
-    <Plate caption="TO-BE approval journey · item tiers shown generically">
+    <Plate caption="Proposed approval journey (TO-BE, Sep – Nov 2026) · historical design · item tiers shown generically">
       <Chain>
         <Node n={0} role="Requester" label="Submits items" />
         <Conn tone="sage" />

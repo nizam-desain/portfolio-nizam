@@ -34,22 +34,20 @@ export const profile = {
 };
 
 export const hero = {
-  lines: ["Think strategically.", "Build intelligently.", "Create"],
-  accent: "differently.",
-  statement:
-    "I'm Nizam — an Information Systems student and HRIS intern at Mattel Indonesia. I work where business, people, technology and design meet: understanding how an organisation really runs, then shaping something clearer for the people in it.",
-  disciplines: ["Business analysis", "People & Culture", "Digital product & UI", "Strategy"],
+  focus: "Business Analysis & Information Systems",
+  now: { role: "HR Information Systems Intern · People & Culture", org: "Mattel Indonesia" },
+  lede:
+    "Information Systems undergraduate at President University. I investigate how business processes run, define what a system needs to do, and test how it responds to real operational scenarios.",
 };
 
+/** Homepage sections, in order. `nav` marks the ones in the primary navigation. */
 export const sections = [
-  { id: "work", ref: "01", label: "Selected work" },
-  { id: "experience", ref: "02", label: "Experience" },
-  { id: "about", ref: "03", label: "About" },
-  { id: "method", ref: "04", label: "How I work" },
-  { id: "capabilities", ref: "05", label: "Capabilities" },
-  { id: "recognition", ref: "06", label: "Leadership & recognition" },
-  { id: "credentials", ref: "07", label: "Credentials" },
-  { id: "contact", ref: "08", label: "Contact" },
+  { id: "work", label: "Work", nav: true },
+  { id: "experience", label: "Experience", nav: true },
+  { id: "about", label: "About", nav: true },
+  { id: "recognition", label: "Leadership & recognition", nav: false },
+  { id: "credentials", label: "Credentials", nav: false },
+  { id: "contact", label: "Contact", nav: true },
 ] as const;
 
 // ── Work ─────────────────────────────────────────────────────
@@ -142,7 +140,7 @@ export const work: Work[] = [
     chapters: [
       {
         title: "Understanding the operational gaps",
-        text: "One complaint, 'payments are wrong', hid three separate business events: the customer paying, the vendor confirming receipt, and the kitchen fulfilling. I separated them and traced each historical gap to the point where they had been merged.",
+        text: "Payment-related feedback combined three separate business events: the customer paying, the vendor confirming receipt, and the kitchen fulfilling the order. I separated them and traced each historical gap to the point where they had been merged.",
         visual: "food-gaps",
       },
       {
@@ -175,7 +173,6 @@ export const work: Work[] = [
       { src: art("mock-food-kitchen"), w: 3200, h: 1800, alt: "Conceptual kitchen display with columns for incoming, preparing and ready-for-collection orders, using synthetic order numbers", caption: "Kitchen display concept: prepared UI, display hardware not yet installed", kind: "Conceptual mockup" },
     ],
     compare: { before: art("mock-hours-before"), after: art("mock-hours-after"), beforeLabel: "Floating card", afterLabel: "Status bar" },
-    insight: "The complaint was 'payments are wrong'. The cause was three different events treated as one.",
     outcomeTitle: "Completed functional scope, validated business rules",
     outcomes: [
       "AS-IS analysis of payment, cancellation and daily-benefit gaps",
@@ -203,7 +200,7 @@ export const work: Work[] = [
     organization: "Mattel Indonesia",
     role: "Functional analyst",
     period: "Sep – Nov 2026",
-    status: "Completed · Developer-tested",
+    status: "Functional design completed · Developer-tested",
     evidence: "confirmed",
     motif: "gate",
     facts: [
@@ -225,31 +222,31 @@ export const work: Work[] = [
       },
       {
         title: "TO-BE: route by item tier",
-        text: "After a first review, the system sends each item to the approver who owns its tier.",
+        text: "In the proposed workflow, after a first review each item is routed to the approver responsible for its tier.",
         visual: "gtr-tobe",
       },
       {
         title: "Two kinds of rejection",
-        text: "A rejection can now stop the request, or remove only the items it applies to.",
+        text: "The proposed workflow supported two rejection mechanisms, allowing either the entire request or selected items to be rejected, subject to the applicable business rules.",
         visual: "gtr-rejections",
       },
     ],
     cover: art("approval-cover"),
     tint: "lav",
-    gallery: [
-      { src: art("approval-mail"), w: 2000, h: 1500, alt: "Conceptual tablet showing an approval request with item tiers", caption: "Each approver sees only the items they own", kind: "Conceptual mockup" },
-      { src: art("mock-approval-mail"), w: 1800, h: 2200, alt: "Conceptual approval message listing high-value and standard items with different actions", caption: "Standard items: decide. High-value items: view only, pending Director.", kind: "Conceptual mockup" },
-    ],
-    insight: "The fix wasn't more approvers. It was letting each approver decide only what they own.",
+    // The earlier mockups (approval-mail, mock-approval-mail) named approval roles on screen; they are
+    // kept in /public but no longer shown. The case study uses a generic, HTML conceptual view instead.
     outcomes: [
       "Business process & system documentation",
       "AS-IS and TO-BE swimlanes, use cases, DFD and ERD",
       "Five approval scenarios verified in developer testing",
-      "Director-level AS-IS vs TO-BE presentation",
+      "AS-IS vs TO-BE presentation to senior stakeholders",
     ],
     proposedTitle: "Separate from this scope",
     proposed: ["User acceptance testing by the business"],
-    limits: "Developer testing only, not UAT. Item tiers and roles are shown generically.",
+    limits:
+      "This case study presents the functional design and developer-tested scenarios from the documented project period. Subsequent organisational changes may affect the final approval structure. Developer testing only, not UAT or production deployment. Item tiers and roles are shown generically.",
+    metaDescription:
+      "Functional analysis case study: an approval workflow redesigned so each item is routed to the approver responsible for its tier, documented with AS-IS and TO-BE models and verified in developer testing.",
     skills: ["AS-IS / TO-BE", "Business rules", "Use case & DFD", "ERD", "Scenario testing"],
     confidential: true,
   },
@@ -378,8 +375,6 @@ export const work: Work[] = [
     proposed: ["Technical review — requested, response pending", "Business-owner validation of each workflow", "Any TO-BE design (out of scope)"],
     limits:
       "Prepared to help technical stakeholders evaluate the existing workflows and see where validation is needed. Based on available application and test-environment evidence, read-only — no runtime walkthrough, UAT or production checks, and no improvement or impact is claimed. Module names, figures and specific findings stay internal.",
-    reflection:
-      "Working with incomplete evidence taught me to separate what I can show from what I believe, and to make every open question easy for the right person to close.",
     skills: ["AS-IS analysis", "Process modelling (BPMN, UML, DFD, ERD)", "Requirements traceability", "Evidence-based assessment", "Review preparation"],
     metaDescription:
       "An anonymised AS-IS business process and functional assessment of an enterprise HR application: process mapping, systems modelling, evidence traceability and technical review preparation.",
@@ -502,7 +497,7 @@ export const mattel: Role & { practice: { label: string; text: string }[] } = {
   period: "Sep 2026 – present",
   location: "Indonesia",
   summary:
-    "A business-facing functional role, working alongside the technical colleagues who own implementation.",
+    "I work with HR stakeholders, vendors and developers to document existing processes, define functional requirements and validate system improvements. Technical implementation is managed by the development team.",
   highlights: [
     "Map how processes and systems really run.",
     "Turn stakeholder needs into requirements.",
@@ -552,8 +547,8 @@ export const leadership: Role[] = [
     role: "Sponsorship PIC",
     period: "Feb – Dec 2026",
     location: "Pulau Pramuka, Thousand Islands",
-    summary: "Led sponsorship outreach for a community development programme on Pulau Pramuka.",
-    keyResult: { value: "IDR 90M", label: "sponsorship secured" },
+    summary:
+      "Led sponsorship outreach, proposal development and negotiations for a community development programme that secured IDR 90 million in total sponsorship.",
     highlights: ["Led outreach, proposals and negotiations, working with IKA Universitas Airlangga."],
     art: { src: "/art/lead-island.jpg", alt: "Original 3D illustration: a small tropical island with palm trees, village houses, a pier and a boat" },
   },
@@ -563,8 +558,8 @@ export const leadership: Role[] = [
     role: "Team Lead",
     period: "Dec 2026",
     location: "Indonesia",
-    summary: "Leading a five-person team designing a WhatsApp wellness companion for a partner brand.",
-    highlights: ["Leading five people on a chat assistant that answers from approved product knowledge."],
+    summary: "Team lead for a five-person team designing a WhatsApp wellness companion for a partner brand.",
+    highlights: ["A chat assistant designed to answer from approved product knowledge."],
     art: { src: "/art/lead-hackathon.jpg", alt: "Original 3D illustration: a phone with chat bubbles, leaves and gold accents" },
   },
   {
@@ -582,10 +577,10 @@ export const leadership: Role[] = [
 // ── About ────────────────────────────────────────────────────
 
 export const about = {
-  lead: "I'm interested in the distance between how a process is supposed to work and how it actually works.",
+  lead: "Originally from Surabaya, I moved to Cikarang to study Information Systems at President University.",
   paragraphs: [
-    "At Mattel Indonesia's People & Culture Service Hub I sit with the people who run a process, follow a request from start to finish, and write down what actually happens.",
-    "My degree is in Information Systems for Business and Management, with an ERP concentration. I'm early in my career and building toward business analysis, strategy and operations, and management consulting.",
+    "At Mattel I became interested in what happens between a business problem and a system change. A request that sounds simple in a meeting can pass through several people, approvals and exceptions once you follow it.",
+    "My experience at Mattel has strengthened my interest in business analysis and organisational transformation. Over time, I hope to apply that experience to broader strategic and consulting challenges in multinational organisations.",
   ],
   principle: "Understand the problem before designing the solution.",
   facts: [

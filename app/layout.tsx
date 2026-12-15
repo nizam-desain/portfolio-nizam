@@ -1,8 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
-import { sans } from "@/lib/fonts";
+import { sans, serif } from "@/lib/fonts";
 import { Providers } from "@/components/providers";
-import { MotionRoot } from "@/components/motion-root";
 import { Header } from "@/components/site/header";
 import { Footer } from "@/components/site/footer";
 import { profile, siteUrl, education } from "@/data/content";
@@ -46,16 +45,12 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#F2F0E8" },
-    { media: "(prefers-color-scheme: dark)", color: "#101110" },
+    { media: "(prefers-color-scheme: light)", color: "#F7F6F3" },
+    { media: "(prefers-color-scheme: dark)", color: "#0F1115" },
   ],
   width: "device-width",
   initialScale: 1,
 };
-
-// Runs before paint: enables motion classes, and marks the opening
-// sequence as seen for the rest of the session.
-const boot = `(function(){var d=document.documentElement;d.classList.add('js-motion');try{if(sessionStorage.getItem('nz-opened'))d.classList.add('seen');else sessionStorage.setItem('nz-opened','1')}catch(e){d.classList.add('seen')}})();`;
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   const jsonLd = {
@@ -84,25 +79,18 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html
       lang="en"
-      className={sans.variable}
+      className={`${sans.variable} ${serif.variable}`}
       suppressHydrationWarning
     >
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: boot }} />
-      </head>
       <body>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
         <Providers>
-          <a
-            href="#main"
-            className="meta sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:bg-ink focus:px-4 focus:py-3 focus:text-paper"
-          >
+          <a href="#main" className="skip">
             Skip to content
           </a>
           <Header />
           {children}
           <Footer />
-          <MotionRoot />
         </Providers>
       </body>
     </html>
