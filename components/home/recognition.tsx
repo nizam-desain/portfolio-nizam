@@ -1,9 +1,12 @@
 "use client";
 
 import { useState } from "react";
-import { AnimatePresence } from "framer-motion";
+import dynamic from "next/dynamic";
 import { awards, leadership, type Award } from "@/data/content";
-import { Lightbox, type LightboxItem } from "@/components/ui/lightbox";
+import type { LightboxItem } from "@/components/ui/lightbox";
+
+// Loaded on first use, so framer-motion is not part of the initial page JavaScript.
+const Lightbox = dynamic(() => import("@/components/ui/lightbox").then((m) => m.Lightbox), { ssr: false });
 
 const toItems = (a: Award): LightboxItem[] =>
   a.images.map((img, i) => ({
@@ -95,11 +98,9 @@ export function Recognition() {
           </div>
         </div>
       </div>
-      <AnimatePresence>
         {view ? (
           <Lightbox items={view.items} index={view.index} onIndex={(i) => setView((v) => (v ? { ...v, index: i } : v))} onClose={() => setView(null)} label="Award document" />
         ) : null}
-      </AnimatePresence>
     </section>
   );
 }

@@ -3,9 +3,12 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useMemo, useState } from "react";
-import { AnimatePresence } from "framer-motion";
+import dynamic from "next/dynamic";
 import { certificates, certCategories, type CertCategory, type Certificate } from "@/data/content";
-import { Lightbox, type LightboxItem } from "@/components/ui/lightbox";
+import type { LightboxItem } from "@/components/ui/lightbox";
+
+// Loaded on first use, so framer-motion is not part of the initial page JavaScript.
+const Lightbox = dynamic(() => import("@/components/ui/lightbox").then((m) => m.Lightbox), { ssr: false });
 
 const sorted = [...certificates].sort((a, b) => b.sort.localeCompare(a.sort));
 
@@ -83,9 +86,7 @@ export function CredentialsTeaser() {
           ))}
         </ul>
       </div>
-      <AnimatePresence>
         {view !== null ? <Lightbox items={top.map(toItem)} index={view} onIndex={setView} onClose={() => setView(null)} label="Certificate" /> : null}
-      </AnimatePresence>
     </section>
   );
 }
@@ -114,9 +115,7 @@ export function CredentialsArchive() {
           <Card key={c.id} c={c} heading="h2" thumb onView={() => setView(i)} />
         ))}
       </ul>
-      <AnimatePresence>
         {view !== null ? <Lightbox items={list.map(toItem)} index={view} onIndex={setView} onClose={() => setView(null)} label="Certificate" /> : null}
-      </AnimatePresence>
     </>
   );
 }
