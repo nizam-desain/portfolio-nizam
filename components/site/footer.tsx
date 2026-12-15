@@ -11,6 +11,11 @@ export function Footer() {
         </span>
         <ul>
           <li>
+            <a className="tl" href="#main">
+              Back to top<span aria-hidden="true"> ↑</span>
+            </a>
+          </li>
+          <li>
             <Link className="tl" href="/work">
               All work
             </Link>
