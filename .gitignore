@@ -6,3 +6,9 @@ out
 .DS_Store
 *.tsbuildinfo
 next-env.d.ts
+# Personal / third-party photos are never committed by default (public repository).
+# To publish an approved photo: record the approval in data/signature.ts, then remove the matching
+# line below or `git add -f` the single approved file. See public/approved-assets/README.md.
+public/approved-assets/photos/*
+!public/approved-assets/photos/.gitkeep
+*.xlsx

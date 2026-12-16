@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, MotionConfig, motion } from "framer-motion";
 import { ArrowOut, Chevron, Close, Download, Magnify } from "@/components/ui/glyphs";
 import { useDialog } from "@/components/ui/use-dialog";
 import { cn } from "@/lib/utils";
@@ -103,6 +103,7 @@ export function Lightbox({
   const drag = useRef<{ x: number; y: number; l: number; t: number; moved: boolean } | null>(null);
 
   return (
+    <MotionConfig reducedMotion="user">
     <motion.div
       className="fixed inset-0 z-[70]"
       initial={{ opacity: 0 }}
@@ -262,6 +263,7 @@ export function Lightbox({
         </div>
       </div>
     </motion.div>
+    </MotionConfig>
   );
 }
 

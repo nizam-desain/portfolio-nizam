@@ -4,6 +4,8 @@ import { siteUrl, work } from "@/data/content";
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
     { url: `${siteUrl}/`, lastModified: new Date(), changeFrequency: "monthly", priority: 1 },
+    { url: `${siteUrl}/work`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.9 },
+    { url: `${siteUrl}/credentials`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.7 },
     ...work.map((w) => ({
       url: `${siteUrl}/work/${w.slug}`,
       lastModified: new Date(),
