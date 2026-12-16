@@ -2,7 +2,7 @@ import Image from "next/image";
 import { awards, leadership } from "@/data/content";
 import { concordCup, jakartaMengabdi, terraRevive } from "@/data/signature";
 import { Render } from "@/components/signature/miniature/render";
-import { ApprovedPhoto } from "@/components/signature/photography/photo";
+import { ApprovedPhoto, isPhotoAvailable } from "@/components/signature/photography/photo";
 import { CircularLoop } from "./circular-loop";
 
 const award = (id: string) => awards.find((a) => a.id === id)!;
@@ -26,6 +26,7 @@ export function AchievementGallery() {
         <div className="cc-photo" data-in="clip">
           <ApprovedPhoto
             id="concord"
+            className="!object-contain"
             sizes="(max-width: 56em) 100vw, 64vw"
             fallback={
               <div className="cc-stage">
@@ -105,7 +106,7 @@ export function AchievementGallery() {
                 <ApprovedPhoto id="jm-b" sizes="(max-width: 56em) 50vw, 380px" fallback={<Render name="obj-docs" small={280} sizes="200px" />} />
               </figure>
             </div>
-            <p className="jm-cap">Original illustration of Pulau Pramuka, where the programme took place. Team photos appear here once their publication is approved.</p>
+            <p className="jm-cap">{isPhotoAvailable("jm-a") ? "A team gathering with Jakarta Mengabdi." : "Illustration of Pulau Pramuka, where the programme took place."}</p>
           </div>
           <div className="jm-copy">
             <p className="kick">Leadership &amp; community · {jakartaMengabdi.period}</p>
