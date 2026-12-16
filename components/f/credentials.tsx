@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { PageMotion } from "@/components/site/page-motion";
 import { useMemo, useState } from "react";
 import dynamic from "next/dynamic";
 import { certificates, certCategories, type CertCategory, type Certificate } from "@/data/content";
@@ -100,6 +101,7 @@ export function CredentialsArchive() {
   const list = useMemo(() => (f === "All" ? sorted : sorted.filter((c) => c.category === f)), [f]);
   return (
     <>
+      <PageMotion view={f} />
       <div className="filt" role="group" aria-label="Filter credentials by category">
         {(["All", ...certCategories] as Filter[]).map((k) => (
           <button key={k} type="button" aria-pressed={f === k} data-cf={k} onClick={() => setF(k)}>
@@ -110,7 +112,7 @@ export function CredentialsArchive() {
       <p className="cnt" role="status" aria-live="polite">
         Showing {list.length} of {certificates.length} credentials{f !== "All" ? ` in ${f}` : ""}, newest first
       </p>
-      <ul className="cr cr-grid">
+      <ul className="cr cr-grid" key={f}>
         {list.map((c, i) => (
           <Card key={c.id} c={c} heading="h2" thumb onView={() => setView(i)} />
         ))}

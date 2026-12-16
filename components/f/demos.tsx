@@ -72,7 +72,7 @@ export function RejectionDemo() {
           Request REQ-DEMO-21 has three items. Choose a rejection type to see the result.
         </p>
       ) : (
-        <p className="rj-msg rule" data-rj-msg={m}>
+        <p key={m} className="rj-msg rule" data-rj-msg={m}>
           {rejectExplanation[m]}
         </p>
       )}
@@ -177,7 +177,7 @@ export function ConcurrentScenario() {
         ))}
       </ol>
       <div aria-live="polite" data-sc-body>
-        <h3 className="demo-h">
+        <h3 key={i} className="demo-h">
           Step {i + 1} of 5: {STEPS[i]}
         </h3>
         {body}

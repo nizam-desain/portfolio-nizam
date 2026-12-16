@@ -77,7 +77,7 @@ function desk(scope) {
   });
 }
 
-/* ── Certificates, A4S proposal reveal, signature replay ── */
+/* ── Certificates, A4S proposal reveal ── */
 function clicks(scope) {
   const data = pageData();
   const certItem = (c) => ({ src: c.image.src, title: c.name, alt: `Certificate: ${c.name}, issued by ${c.issuer}`, sub: `${c.issuer} · ${c.issued}`, meta: c.credentialId ? `Credential ID ${c.credentialId}` : "", verify: c.verifyUrl });
@@ -91,8 +91,6 @@ function clicks(scope) {
     if (c) { const list = (data.credentialsTop || []).map((id) => (data.certificates || []).find((x) => x.id === id)).filter(Boolean); LB.open(list.map(certItem), +c.dataset.c41, c); }
     const op = e.target.closest("[data-a4-open]");
     if (op) { const box = op.closest(".a4-doc"); const open = !box.classList.contains("open"); box.classList.toggle("open", open); op.setAttribute("aria-expanded", open); }
-    const sg = e.target.closest(".fin-sig");
-    if (sg && !reduced()) { sg.classList.remove("redraw"); void sg.offsetWidth; sg.classList.add("redraw"); }
   };
   scope.addEventListener("click", onClick);
   cleanups.push(() => scope.removeEventListener("click", onClick));

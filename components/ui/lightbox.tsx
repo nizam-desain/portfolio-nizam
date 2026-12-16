@@ -41,6 +41,7 @@ export function Lightbox({
 }) {
   const ref = useDialog<HTMLDivElement>(true, onClose);
   const stageRef = useRef<HTMLDivElement>(null);
+  const reduce = typeof document !== "undefined" && (document.documentElement.classList.contains("rm") || window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   const [zoomed, setZoomed] = useState(false);
   const [dir, setDir] = useState(0);
   const touch = useRef<{ x: number; y: number } | null>(null);
@@ -103,13 +104,13 @@ export function Lightbox({
   const drag = useRef<{ x: number; y: number; l: number; t: number; moved: boolean } | null>(null);
 
   return (
-    <MotionConfig reducedMotion="user">
+    <MotionConfig reducedMotion={reduce ? "always" : "user"}>
     <motion.div
       className="fixed inset-0 z-[70]"
-      initial={{ opacity: 0 }}
+      initial={reduce ? false : { opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      transition={{ duration: 0.25 }}
+      transition={{ duration: reduce ? 0 : 0.25 }}
     >
       <div className="absolute inset-0 bg-[#0b0c0b]/[0.97]" aria-hidden onClick={onClose} />
       <div
@@ -195,7 +196,7 @@ export function Lightbox({
                 initial={{ opacity: 0, x: dir * 40, scale: dir === 0 ? 0.96 : 1 }}
                 animate={{ opacity: 1, x: 0, scale: 1 }}
                 exit={{ opacity: 0, x: dir * -40 }}
-                transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+                transition={{ duration: reduce ? 0 : 0.35, ease: [0.16, 1, 0.3, 1] }}
                 onClick={(e) => {
                   if (drag.current?.moved) return;
                   const r = e.currentTarget.getBoundingClientRect();

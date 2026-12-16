@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { PageMotion } from "@/components/site/page-motion";
 import type { ReactNode } from "react";
 import { notFound } from "next/navigation";
 import { work, profile, type Work } from "@/data/content";
@@ -394,6 +395,7 @@ export default async function CaseStudy({ params }: { params: Promise<Params> })
   return (
     <main id="main" tabIndex={-1} className="outline-none">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <PageMotion view={slug} />
       <article aria-labelledby="case-title">
         <header className="csh">
           <div className="wrap">

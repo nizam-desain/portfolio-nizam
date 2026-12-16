@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
+import "./page-motion.css";
 import { accent, sans, serif } from "@/lib/fonts";
 import { Providers } from "@/components/providers";
 import { Header } from "@/components/site/header";
