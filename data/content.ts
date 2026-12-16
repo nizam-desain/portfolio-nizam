@@ -541,6 +541,17 @@ export const earlierRoles: Role[] = [
   },
 ];
 
+/** Single source for the Jakarta Mengabdi sponsorship figure. It is the programme's total,
+ *  never an individual amount. Every component reads from here. */
+export const programmeSponsorship = {
+  amountIdr: 90_000_000,
+  short: 90, // millions, for the count-up
+  display: "IDR 90M",
+  spoken: "IDR 90 million",
+  statement: "The programme secured IDR 90 million in total sponsorship.",
+  attribution: "Total sponsorship secured by the programme",
+} as const;
+
 export const leadership: Role[] = [
   {
     id: "jakarta-mengabdi",
@@ -548,8 +559,7 @@ export const leadership: Role[] = [
     role: "Sponsorship PIC",
     period: "Feb – Dec 2026",
     location: "Pulau Pramuka, Thousand Islands",
-    summary:
-      "Led sponsorship outreach, proposal development and negotiations for a community development programme that secured IDR 90 million in total sponsorship.",
+    summary: `Led sponsorship outreach, proposal development, and negotiations for a community development programme in collaboration with the organising team. ${programmeSponsorship.statement}`,
     highlights: ["Led outreach, proposals and negotiations, working with IKA Universitas Airlangga."],
     art: { src: "/art/lead-island.jpg", alt: "Original 3D illustration: a small tropical island with palm trees, village houses, a pier and a boat" },
   },

@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
-import { sans, serif } from "@/lib/fonts";
+import { accent, sans, serif } from "@/lib/fonts";
 import { Providers } from "@/components/providers";
 import { Header } from "@/components/site/header";
 import { Footer } from "@/components/site/footer";
@@ -45,8 +45,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#F7F6F3" },
-    { media: "(prefers-color-scheme: dark)", color: "#0F1115" },
+    { media: "(prefers-color-scheme: light)", color: "#F8F6F0" },
+    { media: "(prefers-color-scheme: dark)", color: "#0D1728" },
   ],
   width: "device-width",
   initialScale: 1,
@@ -79,9 +79,17 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html
       lang="en"
-      className={`${sans.variable} ${serif.variable}`}
+      className={`${sans.variable} ${serif.variable} ${accent.variable}`}
       suppressHydrationWarning
     >
+      <head>
+        {/* Motion preference before first paint: stored choice, else the operating-system setting. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{var m=localStorage.getItem("nz-motion");if(m==="reduced"||(!m&&matchMedia("(prefers-reduced-motion: reduce)").matches))document.documentElement.classList.add("rm")}catch(e){}`,
+          }}
+        />
+      </head>
       <body>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
         <Providers>

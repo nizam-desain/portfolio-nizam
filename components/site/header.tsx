@@ -6,6 +6,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { profile, sections } from "@/data/content";
 import { ThemeToggle } from "@/components/site/theme-toggle";
 import { ZMark } from "@/components/site/z-mark";
+import { MotionToggle } from "@/components/site/motion-toggle";
 
 const navItems = sections.filter((s) => s.nav);
 const spyIds = sections.map((s) => s.id);
@@ -15,6 +16,30 @@ export function Header() {
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState<string | null>(null);
   const menuBtn = useRef<HTMLButtonElement>(null);
+  const hdr = useRef<HTMLElement>(null);
+
+  // Reading progress with the original car riding along the header edge.
+  useEffect(() => {
+    let raf = 0;
+    const calc = () => {
+      raf = 0;
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const p = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+      hdr.current?.style.setProperty("--sp", p.toFixed(4));
+      if (window.scrollY > 8) hdr.current?.classList.add("prog-on");
+    };
+    const on = () => {
+      if (!raf) raf = requestAnimationFrame(calc);
+    };
+    calc();
+    window.addEventListener("scroll", on, { passive: true });
+    window.addEventListener("resize", on);
+    return () => {
+      window.removeEventListener("scroll", on);
+      window.removeEventListener("resize", on);
+      cancelAnimationFrame(raf);
+    };
+  }, [pathname]);
 
   // Active section on the homepage: the section crossing a line 30% down
   // the visible area below the sticky header. None while above the first section.
@@ -70,7 +95,7 @@ export function Header() {
   const current = (id: string) => (pathname === "/" ? active === id : id === "work" && onWork);
 
   return (
-    <header className="hdr">
+    <header className="hdr" ref={hdr}>
       <div className="wrap in">
         <Link href="/" className="wm" aria-label={`${profile.name}, home`}>
           <ZMark size={22} />
@@ -84,6 +109,7 @@ export function Header() {
           ))}
         </nav>
         <div className="hdr-r">
+          <MotionToggle />
           <ThemeToggle />
           <a className="btn btn-s" href={profile.resumeUrl}>
             Résumé
@@ -99,6 +125,10 @@ export function Header() {
             {open ? "Close" : "Menu"}
           </button>
         </div>
+      </div>
+      <div className="prog" aria-hidden="true">
+        <span className="prog-bar" />
+        <span className="prog-car" />
       </div>
       {open ? (
         <nav id="mobile-nav" className="mnav" aria-label="Primary (mobile)">

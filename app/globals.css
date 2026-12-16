@@ -16,73 +16,78 @@
    Breakpoints are in em for the same reason (45em = 720px at 16px).
    ───────────────────────────────────────────────────────────── */
 :root {
-  --c-bg: #f7f6f3;
-  --c-surf: #ffffff;
-  --c-ink: #15181d;
-  --c-ink2: #4d535c;
-  --c-line: #dad8d2;
-  --c-accent: #1f3a5f;
-  --c-accent-h: #152a46;
-  --c-on-accent: #ffffff;
-  --c-sig: #8e4a26;
-  --c-focus: #1f3a5f;
+  /* Nizam Signature Atelier · Champagne Ivory (day) */
+  --c-bg: #f8f6f0;
+  --c-surf: #fffdf8;
+  --c-ink: #171a20;
+  --c-ink2: #4e5561;
+  --c-line: #dcd6c8;
+  --c-accent: #19365b;
+  --c-accent-h: #101d32;
+  --c-on-accent: #fffdf8;
+  --c-sig: #7a5a2c; /* gold for text: 5.8:1 on ivory. #c3a46a is for lines and materials only */
+  --c-gold: #c3a46a;
+  --c-focus: #19365b;
   --c-err: #a3261f;
   --c-ok: #1f6b45;
 
   /* Tailwind channels (diagram kit) */
-  --paper: 247 246 243;
-  --sheet: 239 237 232;
-  --card: 255 255 255;
-  --ink: 21 24 29;
+  --paper: 248 246 240;
+  --sheet: 238 243 248;
+  --card: 255 253 248;
+  --ink: 23 26 32;
   --graphite: 61 66 74;
-  --stone: 77 83 92;
-  --line: 21 24 29;
-  --sage: 227 233 241;
-  --sage-ink: 31 58 95;
-  --oxide: 142 74 38;
-  --lav: 227 233 241;
-  --teal: 31 58 95;
-  --night: 21 24 29;
-  --ivory: 247 246 243;
-  --shadow: 10 14 20;
+  --stone: 78 85 97;
+  --line: 23 26 32;
+  --sage: 220 231 242;
+  --sage-ink: 25 54 91;
+  --oxide: 122 90 44;
+  --lav: 220 231 242;
+  --teal: 25 54 91;
+  --night: 16 29 50;
+  --ivory: 248 246 240;
+  --shadow: 16 29 50;
 
   --wrap: 77.5rem;
   --pad: clamp(1.25rem, 0.6rem + 2.6vw, 2.5rem);
   --header-h: 4.0625rem;
   --serif: var(--font-serif), Georgia, "Times New Roman", serif;
   --sans: var(--font-sans), system-ui, -apple-system, "Segoe UI", sans-serif;
+  --accent-font: var(--font-accent), Georgia, "Times New Roman", serif;
 
   color-scheme: light;
 }
 
 .dark {
-  --c-bg: #0f1115;
-  --c-surf: #171a20;
-  --c-ink: #edebe6;
-  --c-ink2: #b3b8c0;
-  --c-line: #2c3038;
-  --c-accent: #a8c2e5;
-  --c-accent-h: #c6d7ee;
-  --c-on-accent: #0f1826;
-  --c-sig: #d9a07a;
-  --c-focus: #a8c2e5;
+  /* Midnight Prestige (night) */
+  --c-bg: #0d1728;
+  --c-surf: #16263d;
+  --c-ink: #f5f1e8;
+  --c-ink2: #aab4c3;
+  --c-line: #2a3a55;
+  --c-accent: #d6b77b;
+  --c-accent-h: #e8cf9c;
+  --c-on-accent: #101d32;
+  --c-sig: #d6b77b;
+  --c-gold: #d6b77b;
+  --c-focus: #d6b77b;
   --c-err: #f2a3a0;
   --c-ok: #8fd3a8;
 
-  --paper: 15 17 21;
-  --sheet: 23 26 32;
-  --card: 23 26 32;
-  --ink: 237 235 230;
+  --paper: 13 23 40;
+  --sheet: 22 38 61;
+  --card: 22 38 61;
+  --ink: 245 241 232;
   --graphite: 213 216 222;
-  --stone: 179 184 192;
-  --line: 237 235 230;
-  --sage: 168 194 229;
-  --sage-ink: 168 194 229;
-  --oxide: 217 160 122;
-  --lav: 168 194 229;
-  --teal: 168 194 229;
-  --night: 23 26 32;
-  --ivory: 237 235 230;
+  --stone: 170 180 195;
+  --line: 245 241 232;
+  --sage: 115 153 209;
+  --sage-ink: 115 153 209;
+  --oxide: 214 183 123;
+  --lav: 115 153 209;
+  --teal: 115 153 209;
+  --night: 9 13 20;
+  --ivory: 245 241 232;
   --shadow: 0 0 0;
   color-scheme: dark;
 }
@@ -2213,3 +2218,48 @@
     gap: 0.5rem;
   }
 }
+
+
+/* ═══ Signature Atelier: header controls shared by every page ═══ */
+/* Sprite sheets shared by the journey car, the header progress car, the footer car and the trophy */
+:root {
+  --car-d: url("/miniature-renders/car-sheet-day.webp");
+  --car-n: url("/miniature-renders/car-sheet-night.webp");
+  --tr-d: url("/miniature-renders/trophy-spin-day.webp");
+  --tr-n: url("/miniature-renders/trophy-spin-night.webp");
+}
+/* ── Header: motion toggle and the progress car (outside the .sig root) ── */
+.mo-b {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 2.75rem;
+  padding: 0 0.7rem;
+  border: 1px solid var(--c-line);
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  font: 600 0.78rem/1 var(--font-sans), system-ui, sans-serif;
+  cursor: pointer;
+}
+.mo-b:focus-visible { outline: 3px solid var(--c-accent); outline-offset: 2px; }
+.mo-b i { width: 0.55rem; height: 0.55rem; border-radius: 50%; background: var(--c-gold); }
+.mo-b[aria-pressed="false"] i { background: transparent; box-shadow: inset 0 0 0 1.5px currentColor; }
+.prog { position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; pointer-events: none; }
+.prog-bar { position: absolute; inset: 0; transform-origin: 0 50%; transform: scaleX(var(--sp, 0)); background: linear-gradient(90deg, var(--c-gold), var(--c-sig)); }
+.prog-car {
+  position: absolute;
+  top: -11px;
+  left: calc(var(--sp, 0) * (100% - 26px));
+  width: 26px;
+  height: 26px;
+  background: var(--car-d) 0 0 / 1600% 200% no-repeat;
+  background-position: calc(2 * 100% / 15) 0;
+}
+.dark .prog-car { background-image: var(--car-n); }
+.prog-car.lap { animation: sg-lap 1.6s cubic-bezier(0.65, 0, 0.35, 1); }
+@keyframes sg-lap { 50% { left: calc(100% - 26px); } }
+html.rm .prog-car.lap { animation: none; }
+@media (max-width: 560px) { .mo-b .mo-l { display: none; } }
+.prog-car { display: none; }
+.prog-on .prog-car { display: block; }
