@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { PageMotion } from "@/components/site/page-motion";
 import { useState } from "react";
 import { work } from "@/data/content";
 import { archiveGroups, editorial } from "@/data/editorial";
@@ -24,6 +25,7 @@ export function WorkArchive() {
   const rows = order.filter((s) => f === "All" || editorial[s].group === f);
   return (
     <>
+      <PageMotion view={f} />
       <div className="filt" role="group" aria-label="Filter projects">
         {(["All", ...archiveGroups] as F[]).map((k) => (
           <button key={k} type="button" aria-pressed={f === k} data-af={k} onClick={() => setF(k)}>
@@ -34,7 +36,7 @@ export function WorkArchive() {
       <p className="cnt" role="status" aria-live="polite">
         Showing {rows.length} of {order.length} projects
       </p>
-      <ol className="arcl">
+      <ol className="arcl" key={f}>
         {rows.map((slug) => {
           const w = work.find((x) => x.slug === slug)!;
           const e = editorial[slug];

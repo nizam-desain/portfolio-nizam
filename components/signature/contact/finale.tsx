@@ -161,10 +161,6 @@ export function SignatureContact() {
         </div>
       </div>
       <div className="fin-foot wrap">
-        <button type="button" className="fin-sig" data-in="draw">
-          <svg className="nzsig" viewBox="0 0 420 120" aria-hidden="true"><path className="s1" d="M18,92 C26,60 34,30 40,22 C44,40 58,76 70,96 C76,70 84,40 92,22" /><path className="s2" d="M112,30 H170 L108,96 H176 C196,96 214,78 236,70" /><path className="s3" d="M236,70 C268,58 310,62 404,56" /><circle className="s4" cx="404" cy="56" r="4" /></svg>
-          <span className="sig-cap">Nizam Zahrani · personal mark<span className="sr">: replay the signature</span></span>
-        </button>
         <span className="fin-car" aria-hidden="true"><span className="jw-sprite" /></span>
       </div>
     </section>
