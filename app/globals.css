@@ -81,11 +81,12 @@
   --graphite: 213 216 222;
   --stone: 170 180 195;
   --line: 245 241 232;
-  --sage: 115 153 209;
-  --sage-ink: 115 153 209;
+  /* Light tints keep dark text on them readable (WCAG AA) in night mode. */
+  --sage: 168 194 229;
+  --sage-ink: 168 194 229;
   --oxide: 214 183 123;
-  --lav: 115 153 209;
-  --teal: 115 153 209;
+  --lav: 168 194 229;
+  --teal: 168 194 229;
   --night: 9 13 20;
   --ivory: 245 241 232;
   --shadow: 0 0 0;

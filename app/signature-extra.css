@@ -12,7 +12,7 @@
 .sig .h41 [data-e="cta"] { animation-delay: 0.45s; }
 .sig .h41 [data-e="detail"] { animation-delay: 0.8s; }
 @keyframes sg-e-up { 0% { opacity: 0.001; transform: translateY(14px); } }
-@keyframes sg-e-pt { 0% { opacity: 0.001; transform: scale(1.05); } }
+@keyframes sg-e-pt { 0% { transform: scale(1.05); filter: saturate(0.6) brightness(1.08); } }
 @keyframes sg-e-obj { 0% { opacity: 0.001; transform: translateY(30px) scale(0.86); } }
 .rm .sig .h41 [data-e] { animation: none; }
 
