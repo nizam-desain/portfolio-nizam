@@ -2092,10 +2092,10 @@
 }
 
 /* ── Reduced motion ─────────────────────────────────────────── */
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
+@media screen {
+  html.rm *,
+  html.rm *::before,
+  html.rm *::after {
     transition-duration: 0s !important;
     animation-duration: 0s !important;
     animation-iteration-count: 1 !important;
@@ -2230,22 +2230,6 @@
   --tr-n: url("/miniature-renders/trophy-spin-night.webp");
 }
 /* ── Header: motion toggle and the progress car (outside the .sig root) ── */
-.mo-b {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  min-height: 2.75rem;
-  padding: 0 0.7rem;
-  border: 1px solid var(--c-line);
-  border-radius: 999px;
-  background: transparent;
-  color: inherit;
-  font: 600 0.78rem/1 var(--font-sans), system-ui, sans-serif;
-  cursor: pointer;
-}
-.mo-b:focus-visible { outline: 3px solid var(--c-accent); outline-offset: 2px; }
-.mo-b i { width: 0.55rem; height: 0.55rem; border-radius: 50%; background: var(--c-gold); }
-.mo-b[aria-pressed="false"] i { background: transparent; box-shadow: inset 0 0 0 1.5px currentColor; }
 .prog { position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; pointer-events: none; }
 .prog-bar { position: absolute; inset: 0; transform-origin: 0 50%; transform: scaleX(var(--sp, 0)); background: linear-gradient(90deg, var(--c-gold), var(--c-sig)); }
 .prog-car {
@@ -2261,7 +2245,8 @@
 .prog-car.lap { animation: sg-lap 1.6s cubic-bezier(0.65, 0, 0.35, 1); }
 @keyframes sg-lap { 50% { left: calc(100% - 26px); } }
 html.rm .prog-car.lap { animation: none; }
-@media (max-width: 560px) { .mo-b .mo-l { display: none; } }
+
+@media(max-width:350px){.hdr .in{column-gap:.35rem}.hdr-r{gap:.25rem}}
 .prog-car { display: none; }
 .prog-on .prog-car { display: block; }
 
@@ -2274,7 +2259,7 @@ html.rm .prog-car.lap { animation: none; }
   .hdr .wm span { display:none }
 }
 
-@media (prefers-reduced-motion:no-preference) {
+@media screen {
   html:not(.rm) .arc .cr-grid .thumb {
     transition: transform .55s cubic-bezier(.2,.8,.2,1), box-shadow .5s;
     transform:perspective(850px) rotateY(-5deg) rotateX(3deg);
@@ -2286,3 +2271,5 @@ html.rm .prog-car.lap { animation: none; }
     box-shadow:0 15px 30px #08162b38;
   }
 }
+
+

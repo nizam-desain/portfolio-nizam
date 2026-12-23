@@ -18,8 +18,7 @@ export function ThemeToggle() {
       onClick={(event) => {
         const root = document.documentElement;
         const change = () => setTheme(dark ? "light" : "dark");
-        if (!document.startViewTransition || root.classList.contains("rm") ||
-            matchMedia("(prefers-reduced-motion: reduce)").matches) return change();
+        if (!document.startViewTransition || root.classList.contains("rm")) return change();
         const box = event.currentTarget.getBoundingClientRect();
         const x = box.left + box.width / 2, y = box.top + box.height / 2;
         const radius = Math.hypot(Math.max(x, innerWidth-x), Math.max(y, innerHeight-y));
