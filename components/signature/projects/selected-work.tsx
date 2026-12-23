@@ -1,9 +1,9 @@
-import Image from "next/image";
+import { Showcase } from "../studio/views";
 import Link from "next/link";
-import { CaseLink, E, Evidence, Status, StoryCopy, W } from "./kit";
+import { CaseLink, Evidence, StoryCopy, W } from "./kit";
 import { ClarityDemo, DecisionSrList, DecisionStage, LastItemDemo, PaperDemo, RejectPreview } from "./demos";
 
-const ARCHIVE = ["blibli-ai-logistics", "amartha-proxyscore", "erp-business-process-analysis", "mobile-inventory"];
+const COLLECTION = ["corporate-food-ordering","request-approval-workflow","leave-management-assessment","requisition-workflow-documentation","blibli-ai-logistics", "amartha-proxyscore", "erp-business-process-analysis", "mobile-inventory"];
 
 function Story({ slug, n, id, k, flip = false, children }: { slug: string; n: string; id: string; k: string; flip?: boolean; children: React.ReactNode }) {
   return (
@@ -31,8 +31,12 @@ export function SelectedWork() {
           <h2 className="h2" id="work-h" data-in="mask">
             Business problems, <em>made visible</em>
           </h2>
-          <p className="sh-p">Four projects you can run. The problem and my part are written next to each one.</p>
+
         </header>
+        <Showcase items={COLLECTION.map(key=>{
+          const {title,slug,cover}=W(key);
+          return {title,slug,cover};
+        })}/>
       </div>
 
       <div className="wrap">
@@ -80,29 +84,9 @@ export function SelectedWork() {
       </div>
 
       <div className="wrap">
-        <div className="arch">
-          <h3 className="also-h" data-in="letters">Also in the archive</h3>
-          <ul className="arch-l rail" aria-label="Four more projects">
-            {ARCHIVE.map((s) => {
-              const w = W(s), e = E(s);
-              return (
-                <li key={s} data-dir>
-                  <Link href={`/work/${s}`} className="arch-c">
-                    <Image src={w.cover} alt="" width={2400} height={1500} sizes="(max-width: 45em) 70vw, 280px" />
-                    <span className="arch-k">{w.organization}</span>
-                    <span className="arch-t">{w.title}</span>
-                    <Status k={e.st} text={e.stt} />
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
-          <p className="arch-all">
-            <Link className="btn btn-p mag" href="/work">
-              Explore all eight projects <span className="ar" aria-hidden="true">→</span>
-            </Link>
-          </p>
-        </div>
+        <p className="arch-all">
+          <Link className="btn btn-s mag" href="/work">Explore all eight projects →</Link>
+        </p>
       </div>
     </section>
   );

@@ -27,7 +27,13 @@ export function CaseLink({ slug, label = "Read the case study" }: { slug: string
   );
 }
 
-/** Title, one-sentence business problem, my part and status: always visible, never in an accordion. */
+const summaries: Record<string, string> = {
+  "01": "I wrote and tested rules for payment verification and stock control across multiple vendors.",
+  "02": "I mapped ten pain points and tested five scenarios for approving items individually.",
+  "03": "I mapped HR workflows and flagged gaps that needed technical review.",
+  "04": "I rewrote the training guide to show how to correct and resubmit a returned request.",
+};
+
 export function StoryCopy({ slug, n, id }: { slug: string; n: string; id: string }) {
   const w = W(slug), e = E(slug);
   return (
@@ -39,14 +45,7 @@ export function StoryCopy({ slug, n, id }: { slug: string; n: string; id: string
       <h3 className="ptitle" id={id} data-in="mask">
         {w.title.replace(/‑/g, "-")}
       </h3>
-      <p className="prob">
-        <span className="lbl">Business problem</span>
-        {w.line}
-      </p>
-      <p className="mine">
-        <span className="lbl">My part</span>
-        {e.mine}
-      </p>
+      <p className="prob">{summaries[n] ?? w.line}</p>
       <p className="stl">
         <Status k={e.st} text={e.stt} />
       </p>

@@ -1,3 +1,4 @@
+import { Portrait } from "../portrait";
 import Link from "next/link";
 import { about } from "@/data/content";
 import { howIWork } from "@/data/editorial";
@@ -19,8 +20,9 @@ export function AboutSection() {
           <div className="ab41-copy">
             <p className="first" data-in="mask">{about.paragraphs[0]}</p>
             <p>{about.paragraphs[1].split(". ")[0]}.</p>
+            <blockquote className="principle" data-in="rise"><p>{about.principle}</p></blockquote>
           </div>
-          <blockquote className="principle" data-in="rise"><p>{about.principle}</p></blockquote>
+          <div className="nz-about-photo" data-in="clip"><Portrait editorial /></div>
         </div>
         <div className="how41">
           <h3 className="how-h" data-in="letters">How I work</h3>

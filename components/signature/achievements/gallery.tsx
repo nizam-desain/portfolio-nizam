@@ -17,7 +17,7 @@ export function AchievementGallery() {
         <header className="sh">
           <p className="chap" data-in="letters"><span className="chap-n">03</span>Leadership &amp; recognition</p>
           <h2 className="h2" id="ach-h" data-in="mask">The achievement <em>gallery</em></h2>
-          <p className="sh-p">Team results are credited to the team. Each entry says what I contributed.</p>
+
         </header>
       </div>
 
@@ -47,7 +47,7 @@ export function AchievementGallery() {
             <p className="cc-ev">{concordCup.focus}</p>
             <p className="cc-role"><span>Simulation role</span>{concordCup.simulationRole}</p>
             <p className="mut">{concordCup.summary}</p>
-            <ul className="cc-list">{concordCup.contributions.map((c) => <li key={c}>{c}</li>)}</ul>
+            <details className="gallery-details"><summary>My contribution</summary><ul className="cc-list">{concordCup.contributions.map((c) => <li key={c}>{c}</li>)}</ul></details>
             <p className="cc-m">{concordCup.recognition} · {concordCup.team} · {concordCup.date}</p>
             <p className="mut sm">{concordCup.officialName}. Organised by {concordCup.organiser}. {concordCup.roleNote}</p>
             <div className="cc-b"><button type="button" className="btn btn-g sm" data-cert="concord-cup">View the certificates</button></div>
