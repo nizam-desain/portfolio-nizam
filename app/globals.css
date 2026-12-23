@@ -2270,3 +2270,6 @@ html.rm .prog-car.lap { animation: none; }
   mix-blend-mode: normal;
 }
 ::view-transition-new(root) { z-index: 1 }
+@media (max-width: 28em) {
+  .hdr .wm span { display:none }
+}

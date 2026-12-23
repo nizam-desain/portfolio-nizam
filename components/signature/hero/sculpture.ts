@@ -4,6 +4,7 @@ import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js
 import { letters } from "./mark";
 
 export function mount(canvas: HTMLCanvasElement, ready: (value:boolean)=>void) {
+  if (!canvas.getContext("webgl2", { alpha:true, antialias:true, powerPreference:"low-power" })) return;
   const gl = new T.WebGLRenderer({ canvas, alpha:true, antialias:true, powerPreference:"low-power" });
   gl.toneMapping = T.ACESFilmicToneMapping;
   const scene = new T.Scene(), camera = new T.PerspectiveCamera(36,1,.1,40);
@@ -86,7 +87,7 @@ export function mount(canvas: HTMLCanvasElement, ready: (value:boolean)=>void) {
   function resize(){
     const w=canvas.clientWidth,h=canvas.clientHeight;
     if(!w||!h) return;
-    gl.setPixelRatio(Math.min(1.8,devicePixelRatio));
+    gl.setPixelRatio(Math.min(1.65,devicePixelRatio, 900/w));
     gl.setSize(w,h,false); camera.aspect=w/h; camera.updateProjectionMatrix(); request();
   }
   function settings(){

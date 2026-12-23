@@ -1,5 +1,6 @@
 "use client";
 
+import { flushSync } from "react-dom";
 import { useTheme } from "next-themes";
 import { useEffect, useState } from "react";
 
@@ -22,10 +23,7 @@ export function ThemeToggle() {
         const box = event.currentTarget.getBoundingClientRect();
         const x = box.left + box.width / 2, y = box.top + box.height / 2;
         const radius = Math.hypot(Math.max(x, innerWidth-x), Math.max(y, innerHeight-y));
-        const transition = document.startViewTransition(async () => {
-          change();
-          await new Promise<void>(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve())));
-        });
+        const transition = document.startViewTransition(() => flushSync(change));
         transition.ready.then(() => {
           root.animate({
             clipPath: [0, radius].map(r => `circle(${r}px at ${x}px ${y}px)`),

@@ -25,7 +25,7 @@ export function SignatureHero() {
             <Image src={profile.portrait.src} alt="Nizam Zahrani" width={64} height={64} priority />
             <p>HR Information Systems Intern<br/><strong>Mattel Indonesia</strong></p>
           </div>
-          <p className="lede">I map how teams work, turn bottlenecks into system requirements and test what happens when things go wrong.</p>
+          <p className="lede">I map business processes and test how systems handle real-world exceptions.</p>
           <div className="cta">
             <a className="btn btn-p mag" href="#work" data-e="cta" style={{ ["--k" as string]: 0 }}>
               Explore my work <span className="ar" aria-hidden="true">→</span>

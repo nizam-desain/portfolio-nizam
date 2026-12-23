@@ -245,3 +245,11 @@
   .nz-byline {margin:1rem 0 .8rem;font-size:.85rem}
   .nz-byline img {width:46px;height:46px}
 }
+.sig .h41-sky {transition:none}
+@container site (max-width:480px){
+  .sig .h41 .cta {display:grid; grid-template-columns:1fr 1fr; align-items:center}
+  .sig .h41 .cta > :first-child {grid-column:1/-1}
+  .sig .h41 .cta > span {justify-self:center}
+  .sig .h41 .eyebrow {font-size:.65rem;letter-spacing:.11em}
+  .sig .h41 .nz-stage {max-width: min(21rem, 100%)}
+}
