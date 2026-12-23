@@ -238,7 +238,8 @@
 @keyframes nz-glint {from{transform:scale(.65);opacity:0;background-position:100%}30%{opacity:1}to{transform:scale(1.06); background-position:0%}}
 @keyframes nz-out {0%,68%{opacity:1}100%{opacity:0;visibility:hidden}}
 .rm .nz-intro,body:has(:focus-visible) .nz-intro { display:none }
-@media(prefers-reduced-motion:reduce){.nz-intro{display:none}}
+html:not(.rm) .nz-intro{animation-duration:1.75s!important}
+html:not(.rm) .nz-intro div{animation-duration:1.45s!important}
 @container site (max-width:900px){
   .sig .h41-in {gap:.3rem}
   .sig .h41 .nz-stage {max-width:23rem}
@@ -379,4 +380,21 @@ html:has(.nz-portrait-dialog[open]){overflow:hidden}
 @container site (max-width:360px){
   .sig .nz-byline{font-size:.85rem;gap:.7rem}
   .nz-headshot{width:82px}
+}
+
+/* The seven approval steps play in place, with manual controls available at any scroll position. */
+.sig .appr41 .d-scroll[data-demo="decide"] {height:auto}
+.sig .appr41 .d-sticky {position:relative;top:auto;height:auto;min-height:0;grid-template-rows:auto}
+.sig .appr41 .d-stage {height:auto;min-width:0}
+.sig .appr41 .d-stage svg {display:block;width:100%;height:auto;max-height:none}
+.approval-controls {display:flex;align-items:center;flex-wrap:wrap;gap:.55rem;margin:1.15rem 0}
+.sig .approval-controls button {min-height:44px;min-width:44px;cursor:pointer}
+.sig .approval-controls .btn {padding:.55rem .75rem}
+.sig .approval-controls .btn-p {min-width:5.5rem}
+.sig .approval-controls .tl {border:0;background:transparent;padding:0 .3rem;font-size:.9rem}
+@container site (max-width:900px) {
+  .sig .appr41 .d-sticky {grid-template-rows:auto auto}
+  .sig .appr41 .d-stage svg {max-height:65svh}
+  .sig .appr41 .d-cap {min-height:5.6rem}
+  .approval-controls {gap:.35rem;margin:.75rem 0}
 }

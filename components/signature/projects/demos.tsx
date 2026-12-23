@@ -71,6 +71,12 @@ export function DecisionStage() {
       <ol className="d-dots" aria-hidden="true">
         {decideCaps.map(([t]) => <li key={t} />)}
       </ol>
+      <div className="approval-controls" role="group" aria-label="Approval animation">
+        <button type="button" className="btn btn-p sm" data-action="play">Play</button>
+        <button type="button" className="btn btn-s sm" data-action="prev" aria-label="Previous approval step">←</button>
+        <button type="button" className="btn btn-s sm" data-action="next" aria-label="Next approval step">→</button>
+        <button type="button" className="tl" data-action="reset">Restart</button>
+      </div>
     </>
   );
 }
