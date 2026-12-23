@@ -31,7 +31,7 @@ export function SelectedWork() {
           <h2 className="h2" id="work-h" data-in="mask">
             Business problems, <em>made visible</em>
           </h2>
-          <p className="sh-p">Four projects you can run. The problem and my part are written next to each one.</p>
+
         </header>
       </div>
 

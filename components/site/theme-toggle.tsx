@@ -14,7 +14,24 @@ export function ThemeToggle() {
       type="button"
       className="icon-btn"
       data-theme-toggle
-      onClick={() => setTheme(dark ? "light" : "dark")}
+      onClick={(event) => {
+        const root = document.documentElement;
+        const change = () => setTheme(dark ? "light" : "dark");
+        if (!document.startViewTransition || root.classList.contains("rm") ||
+            matchMedia("(prefers-reduced-motion: reduce)").matches) return change();
+        const box = event.currentTarget.getBoundingClientRect();
+        const x = box.left + box.width / 2, y = box.top + box.height / 2;
+        const radius = Math.hypot(Math.max(x, innerWidth-x), Math.max(y, innerHeight-y));
+        const transition = document.startViewTransition(async () => {
+          change();
+          await new Promise<void>(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve())));
+        });
+        transition.ready.then(() => {
+          root.animate({
+            clipPath: [0, radius].map(r => `circle(${r}px at ${x}px ${y}px)`),
+          }, { duration: 740, easing: "cubic-bezier(.2,.65,.23,1)", pseudoElement: "::view-transition-new(root)" });
+        }).catch(() => {});
+      }}
       aria-label={dark ? "Switch to light theme" : "Switch to dark theme"}
     >
       {dark ? (

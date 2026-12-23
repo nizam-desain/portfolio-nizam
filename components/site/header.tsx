@@ -98,7 +98,7 @@ export function Header() {
     <header className="hdr" ref={hdr}>
       <div className="wrap in">
         <Link href="/" className="wm" aria-label={`${profile.name}, home`}>
-          <ZMark size={22} />
+          <ZMark size={32} />
           <span>{profile.name}</span>
         </Link>
         <nav className="nav" aria-label="Primary">

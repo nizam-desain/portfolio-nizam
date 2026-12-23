@@ -219,3 +219,29 @@
   .sig .appr41 .d-scroll { height: calc(var(--vh) * 1.3); }
   .sig .lst-scene { min-height: 12rem; }
 }
+
+.nz-byline { display:flex; gap:1rem; align-items:center; margin:1.7rem 0 1rem; font-size:.94rem; line-height:1.55 }
+.nz-byline img { border-radius:50%; object-fit:cover; object-position:center 24%; height:58px; width:58px; box-shadow:0 0 0 2px var(--paper),0 0 0 3px var(--gold) }
+.nz-stage { isolation:isolate; display:grid; place-items:center }
+.nz-stage>* {grid-area:1/1}
+.nz-stage canvas {width:100%;height:100%;position:absolute;inset:0; touch-action:pan-y; cursor:grab; z-index:1}
+.nz-stage canvas:active {cursor:grabbing}
+.nz-stage span {align-self:end; letter-spacing:.18em; text-transform:uppercase; font-size:.68rem; color:var(--ink2); pointer-events:none}
+.nz-stage:before {content:""; position:absolute;bottom:6%;left:20%;width:60%;height:8%;background:radial-gradient(closest-side,#09172955,transparent);filter:blur(6px)}
+.dark .nz-stage:before {background:radial-gradient(closest-side,#000b,transparent)}
+.nz-still {display:grid;place-items:center; width:60%; aspect-ratio:1; border-radius:50%; color:#ffdfa3; background:radial-gradient(ellipse at 25% 15%,#304667,#081328 72%); border:4px double #d8b06d; box-shadow:0 16px 30px #0003}
+.nz-still svg {width:70%;height:auto}
+.nz-intro {position:fixed;inset:0;z-index:9999;pointer-events:none;background:radial-gradient(ellipse at 50% 35%,#1b2a42,#060b16 65%);display:grid;place-items:center;animation:nz-out 1.75s both}
+.nz-intro div {background:linear-gradient(115deg,#886139,#f3d095 38%,#fffef1 49%,#c18c51 57%,#f5dcab 73%);background-size:300% 100%;animation:nz-glint 1.45s ease-out both}
+.nz-intro svg {display:block;mix-blend-mode:multiply;color:white;background:black}
+.nz-intro div {mix-blend-mode:screen}
+@keyframes nz-glint {from{transform:scale(.65);opacity:0;background-position:100%}30%{opacity:1}to{transform:scale(1.06); background-position:0%}}
+@keyframes nz-out {0%,68%{opacity:1}100%{opacity:0;visibility:hidden}}
+.rm .nz-intro,body:has(:focus-visible) .nz-intro { display:none }
+@media(prefers-reduced-motion:reduce){.nz-intro{display:none}}
+@container site (max-width:900px){
+  .sig .h41-in {gap:.3rem}
+  .sig .h41 .nz-stage {max-width:23rem}
+  .nz-byline {margin:1rem 0 .8rem;font-size:.85rem}
+  .nz-byline img {width:46px;height:46px}
+}

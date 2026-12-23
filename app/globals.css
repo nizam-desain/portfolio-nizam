@@ -2264,3 +2264,9 @@ html.rm .prog-car.lap { animation: none; }
 @media (max-width: 560px) { .mo-b .mo-l { display: none; } }
 .prog-car { display: none; }
 .prog-on .prog-car { display: block; }
+
+::view-transition-old(root), ::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-new(root) { z-index: 1 }
