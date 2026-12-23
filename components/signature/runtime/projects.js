@@ -172,7 +172,7 @@ const DECIDE = {
       function tick(now) {
         frame = 0;
         if (!running || !visible || document.hidden) return;
-        const elapsed = previous ? Math.min(100,now-previous) : 0;
+        const elapsed = previous ? clamp(now-previous,0,500) : 0;
         previous = now;
         show(sc.__p + elapsed/duration);
         if (running) frame = requestAnimationFrame(tick);
@@ -208,11 +208,25 @@ const DECIDE = {
         sync();
       }, { threshold: [0,.25] });
       watch.observe(holder);
+      // A restored viewport can settle after the observer's initial notification.
+      // If frames stop arriving, advance only while the diagram is actually on screen.
+      const recovery = setInterval(() => {
+        if (!running || document.hidden) return;
+        const now = performance.now();
+        if (visible && previous && now-previous < 450) return;
+        const r = holder.getBoundingClientRect();
+        const seen = Math.min(innerHeight,r.bottom)-Math.max(0,r.top);
+        if (!r.height || seen < .25*r.height) return;
+        visible = true;
+        cancelAnimationFrame(frame);
+        tick(now);
+      }, 500);
       document.addEventListener("visibilitychange",sync);
       window.addEventListener("nz-motion",motion);
       controls.addEventListener("click",act);
       sync();
       cleanups.push(() => {
+        clearInterval(recovery);
         watch.disconnect();
         cancelAnimationFrame(frame);
         controls.removeEventListener("click",act);
