@@ -6,7 +6,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { profile, sections } from "@/data/content";
 import { ThemeToggle } from "@/components/site/theme-toggle";
 import { ZMark } from "@/components/site/z-mark";
-import { MotionToggle } from "@/components/site/motion-toggle";
+import { MotionPreference } from "@/components/site/motion-toggle";
 
 const navItems = sections.filter((s) => s.nav);
 const spyIds = sections.map((s) => s.id);
@@ -109,7 +109,7 @@ export function Header() {
           ))}
         </nav>
         <div className="hdr-r">
-          <MotionToggle />
+          <MotionPreference />
           <ThemeToggle />
           <a className="btn btn-s" href={profile.resumeUrl}>
             Résumé

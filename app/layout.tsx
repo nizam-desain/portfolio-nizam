@@ -84,10 +84,10 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       suppressHydrationWarning
     >
       <head>
-        {/* Motion preference before first paint: stored choice, else the operating-system setting. */}
+        {/* Respect the device preference before the first paint. */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `var m;try{m=localStorage.getItem("nz-motion")}catch(e){}if(new URLSearchParams(location.search).get("motion")!=="full"&&(m==="reduced"||(m!=="full"&&matchMedia("(prefers-reduced-motion: reduce)").matches)))document.documentElement.classList.add("rm")`,
+            __html: `document.documentElement.classList.toggle("rm",matchMedia("(prefers-reduced-motion: reduce)").matches)`,
           }}
         />
       </head>
