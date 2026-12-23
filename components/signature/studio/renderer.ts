@@ -30,7 +30,7 @@ function studio(){
       const rect=canvas.getBoundingClientRect();
       if(!visible||!rect.width||!rect.height||surface.getContext("webgl2")?.isContextLost())return;
       const dark=root.classList.contains("dark");
-      const still=media.matches||root.classList.contains("rm");
+      const still=root.classList.contains("rm");
       const progress=still?0:T.MathUtils.clamp((rect.top+rect.height/2-innerHeight/2)/innerHeight,-.6,.6);
       const yaw=angle+(city?.51:.39)+progress*(city?1.03:.36);
       const tilt=(city?.44:.34)+progress*.19;
@@ -58,7 +58,7 @@ function studio(){
       canvas.parentElement!.classList.add("rendered");canvas.tabIndex=0;
     }
     function schedule(){if(visible&&!frame) frame=requestAnimationFrame(paint)}
-    function scroll(){if(!media.matches&&!root.classList.contains("rm"))schedule()}
+    function scroll(){if(!root.classList.contains("rm"))schedule()}
     const io=new IntersectionObserver(([e])=>{visible=e.isIntersecting;schedule()});
     io.observe(canvas);
     const ro=new ResizeObserver(schedule);ro.observe(canvas);

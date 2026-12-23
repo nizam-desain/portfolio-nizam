@@ -71,7 +71,13 @@ const LAST2 = {
       if (k === "inspect") { stop(); outcome(); }
     });
     box.__replay = () => { stop(); st.i = -1; draw(); setTimeout(run, 250); };
-    box.__onIn = () => { if (st.i < 0 && !reduced()) setTimeout(run, 500); };
+    const enter = new IntersectionObserver(([entry])=>{
+      if (!entry.isIntersecting || reduced() || st.i >= 0) return;
+      enter.disconnect();
+      run();
+    },{rootMargin:"0px 0px -18% 0px"});
+    enter.observe(box);
+    cleanups.push(()=>{enter.disconnect();stop()});
     draw();
   },
 };
@@ -272,6 +278,8 @@ const PAPER = {
       box.addEventListener("click", (e) => { const b = e.target.closest("[data-pp]"); if (!b) return; const k = b.dataset.pp; if (k === "play") { if (t) { clearInterval(t); t = 0; b.textContent = "Resume"; } else if (i >= 7) play(); else { b.textContent = "Pause"; t = setInterval(() => { if (i >= 7) { clearInterval(t); t = 0; b.textContent = "Replay"; return; } set(i + 1); }, 1150); } } if (k === "prev") { clearInterval(t); t = 0; set(Math.max(0, i - 1)); $("[data-pp=play]", box).textContent = "Resume"; } if (k === "next") { clearInterval(t); t = 0; set(Math.min(7, i + 1)); $("[data-pp=play]", box).textContent = "Resume"; } });
       set(reduced() ? 7 : 0);
       box.__onIn = () => { if (!box.dataset.played && !reduced()) { box.dataset.played = 1; play(); } };
+      if(box.classList.contains("in"))box.__onIn();
+      cleanups.push(()=>clearInterval(t));
       box.__replay = play;
     });
   },

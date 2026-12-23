@@ -41,7 +41,7 @@ export function Lightbox({
 }) {
   const ref = useDialog<HTMLDivElement>(true, onClose);
   const stageRef = useRef<HTMLDivElement>(null);
-  const reduce = typeof document !== "undefined" && (document.documentElement.classList.contains("rm") || window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  const reduce = typeof document !== "undefined" && (document.documentElement.classList.contains("rm"));
   const [zoomed, setZoomed] = useState(false);
   const [dir, setDir] = useState(0);
   const touch = useRef<{ x: number; y: number } | null>(null);

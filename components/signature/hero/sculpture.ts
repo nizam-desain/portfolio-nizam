@@ -94,7 +94,7 @@ export function mount(canvas: HTMLCanvasElement, ready: (value:boolean)=>void, s
     gl.setSize(w,h,false); camera.aspect=w/h; camera.updateProjectionMatrix(); request();
   }
   function settings(){
-    still=root.classList.contains("rm")||media.matches;
+    still=root.classList.contains("rm");
     gl.toneMappingExposure=root.classList.contains("dark")?1.26:1.08;
     if(still) dx=dy=0;
     request();

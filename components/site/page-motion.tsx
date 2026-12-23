@@ -8,7 +8,7 @@ export function PageMotion({ view }: { view: string }) {
     const root = document.getElementById("main");
     if (!root || !window.IntersectionObserver || !Element.prototype.animate) return;
     const media = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const reduced = () => media.matches || document.documentElement.classList.contains("rm");
+    const reduced = () => document.documentElement.classList.contains("rm");
     const running = new Set<Animation>();
     const play = (el: Element, frames: Keyframe[], duration: number, delay = 0) => {
       if (reduced() || el.matches(":focus-within")) return;

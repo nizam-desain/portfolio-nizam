@@ -2092,10 +2092,10 @@
 }
 
 /* ── Reduced motion ─────────────────────────────────────────── */
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
+@media screen {
+  html.rm *,
+  html.rm *::before,
+  html.rm *::after {
     transition-duration: 0s !important;
     animation-duration: 0s !important;
     animation-iteration-count: 1 !important;
@@ -2261,7 +2261,8 @@
 .prog-car.lap { animation: sg-lap 1.6s cubic-bezier(0.65, 0, 0.35, 1); }
 @keyframes sg-lap { 50% { left: calc(100% - 26px); } }
 html.rm .prog-car.lap { animation: none; }
-@media (max-width: 560px) { .mo-b .mo-l { display: none; } }
+@media(max-width:560px){.mo-b{padding:0 .45rem;font-size:.68rem}.hdr .wm span{display:none}}
+@media(max-width:350px){.mo-b i{display:none}.hdr .in{column-gap:.35rem}.hdr-r{gap:.25rem}}
 .prog-car { display: none; }
 .prog-on .prog-car { display: block; }
 
@@ -2274,7 +2275,7 @@ html.rm .prog-car.lap { animation: none; }
   .hdr .wm span { display:none }
 }
 
-@media (prefers-reduced-motion:no-preference) {
+@media screen {
   html:not(.rm) .arc .cr-grid .thumb {
     transition: transform .55s cubic-bezier(.2,.8,.2,1), box-shadow .5s;
     transform:perspective(850px) rotateY(-5deg) rotateX(3deg);
@@ -2286,3 +2287,5 @@ html.rm .prog-car.lap { animation: none; }
     box-shadow:0 15px 30px #08162b38;
   }
 }
+
+@media (min-width:561px) and (max-width:830px){.hdr .wm span{display:none}}

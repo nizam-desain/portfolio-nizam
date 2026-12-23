@@ -10,6 +10,7 @@ export function MotionToggle() {
     setFull(!document.documentElement.classList.contains("rm"));
     const pref=matchMedia("(prefers-reduced-motion: reduce)");
     const update=()=>{
+      if(new URLSearchParams(location.search).get("motion")==="full")return;
       try { if(localStorage.getItem("nz-motion"))return; } catch {}
       document.documentElement.classList.toggle("rm",pref.matches);
       setFull(!pref.matches);
@@ -20,6 +21,11 @@ export function MotionToggle() {
   }, []);
   const toggle = () => {
     const next = !full;
+    const url=new URL(location.href);
+    if(url.searchParams.has("motion")){
+      url.searchParams.delete("motion");
+      history.replaceState(history.state,"",url);
+    }
     setFull(next);
     document.documentElement.classList.toggle("rm", !next);
     try {
@@ -28,10 +34,9 @@ export function MotionToggle() {
     window.dispatchEvent(new CustomEvent("nz-motion", { detail: next ? "full" : "reduced" }));
   };
   return (
-    <button type="button" className="mo-b" aria-pressed={full} onClick={toggle} title="Animation: full or reduced">
+    <button type="button" className="mo-b" aria-pressed={full} onClick={toggle} title={full ? "Reduce motion" : "Enable full motion"} aria-label="Full motion">
       <i aria-hidden="true" />
-      <span className="mo-l">Motion</span>
-      <span className="sr-only">{full ? ": full" : ": reduced"}</span>
+      <span>Motion {full ? "on" : "off"}</span>
     </button>
   );
 }
