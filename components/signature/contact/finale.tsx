@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { ZMark } from "../../site/z-mark";
 import { profile } from "@/data/content";
 
 /** Only these hosts may send real messages. Everywhere else (local builds,
@@ -103,7 +104,7 @@ export function SignatureContact() {
 
   return (
     <section className="finale" id="contact" aria-labelledby="ct-h">
-      <svg className="fin-z" viewBox="0 0 1200 220" preserveAspectRatio="none" aria-hidden="true" data-in="draw"><path d="M0,40 H1100 L120,190 H1200" /></svg>
+      <a className="closing-mark" href="#top" aria-label="Back to top"><ZMark size={120}/></a>
       <div className="wrap fin-in">
         <div className="fin-a">
           <p className="kick fin-k">06 · Contact</p>

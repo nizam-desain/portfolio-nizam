@@ -19,11 +19,19 @@ const JOURNEY2 = {
     const svg = $(".jw-route", w), car = $(".jw-car", w), spr = $(".jw-sprite", car);
     let len = 0, path, lastDist = 0, odo = 0;
     const build = () => {
-      const R = w.getBoundingClientRect(), pts = $$(".jw-dio", w).map((d) => { const r = d.getBoundingClientRect(); return [r.left - R.left + r.width / 2, r.top - R.top + r.height * 0.94]; });
-      if (pts.length < 2) return;
-      const top = [pts[0][0], 0];
-      let d = `M${top[0]},${top[1]} L${pts[0][0]},${pts[0][1]}`;
-      for (let k = 1; k < pts.length; k++) { const [x0, y0] = pts[k - 1], [x1, y1] = pts[k], my = (y0 + y1) / 2; d += ` C${x0},${my} ${x1},${my} ${x1},${y1}`; }
+      const R = w.getBoundingClientRect();
+      const stops = $$(".jw-stop", w);
+      if (stops.length < 2) return;
+      const compact = getComputedStyle(stops[0].querySelector(".jw-dio")).order === "0" &&
+        getComputedStyle(stops[1].querySelector(".jw-dio")).order === "0";
+      const cx = compact ? 22 : R.width / 2;
+      let d = `M${cx},0`;
+      stops.forEach((stop, i) => {
+        const y = stop.offsetTop;
+        const h = stop.offsetHeight;
+        const dx = (i % 2 ? 1 : -1) * (compact ? 3 : 19);
+        d += ` C${cx+dx},${y+h*.32} ${cx+dx},${y+h*.68} ${cx},${y+h}`;
+      });
       svg.setAttribute("viewBox", `0 0 ${R.width} ${R.height}`); svg.setAttribute("width", R.width); svg.setAttribute("height", R.height);
       $$("path", svg).forEach((p) => p.setAttribute("d", d));
       path = $(".jw-gold", svg); len = path.getTotalLength();

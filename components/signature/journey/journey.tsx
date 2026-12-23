@@ -1,3 +1,4 @@
+import { View } from "../studio/views";
 import Link from "next/link";
 import { earlierRoles, mattel } from "@/data/content";
 import { responsibilities } from "@/data/editorial";
@@ -15,8 +16,8 @@ export function Journey() {
         <header className="sh">
           <p className="chap" data-in="letters"><span className="chap-n">02</span>Experience</p>
           <h2 className="h2" id="exp-h" data-in="mask">One route, <em>four worlds</em></h2>
-          <p className="sh-p">From Surabaya to a first role in a multinational. The car follows your scroll; the text never waits for it.</p>
-          <a className="tl skip-j" href="#career-list">Skip the journey: career details<span aria-hidden="true"> ↓</span></a>
+          <p className="sh-p">From Surabaya to Mattel Indonesia.</p>
+          <a className="tl skip-j" href="#career-list">Skip to career details<span aria-hidden="true"> ↓</span></a>
         </header>
       </div>
       <div className="jw-world" data-demo="journey2">
@@ -28,8 +29,9 @@ export function Journey() {
         {journeyStops.map((s, i) => (
           <div className={`jw-stop ${i % 2 ? "r" : "l"}`} id={s.id} key={s.id}>
             <div className="jw-dio" data-in={i % 2 ? "iris" : "scale"}>
-              <Render name={s.render} alt={s.alt} small={640} sizes="(max-width: 56em) 90vw, 36rem" />
-              {s.id === "j-surabaya" && <i className="water-sheen" aria-hidden="true" data-amb />}
+              <View id={8+i} label={"Conceptual miniature of "+s.title}>
+                <Render name={s.render} alt={s.alt} small={640} sizes="(max-width: 56em) 90vw, 36rem" />
+              </View>
               {s.id === "j-mattel" && (
                 <button type="button" className="lamp-b" aria-label="Switch the desk lamp" aria-pressed="false"><i aria-hidden="true" /></button>
               )}

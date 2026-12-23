@@ -2273,3 +2273,16 @@ html.rm .prog-car.lap { animation: none; }
 @media (max-width: 28em) {
   .hdr .wm span { display:none }
 }
+
+@media (prefers-reduced-motion:no-preference) {
+  html:not(.rm) .arc .cr-grid .thumb {
+    transition: transform .55s cubic-bezier(.2,.8,.2,1), box-shadow .5s;
+    transform:perspective(850px) rotateY(-5deg) rotateX(3deg);
+    box-shadow: 6px 10px 20px #08162b21;
+  }
+  html:not(.rm) .arc .cr-grid li:nth-child(even) .thumb {transform:perspective(850px) rotateY(5deg) rotateX(3deg)}
+  html:not(.rm) .arc .cr-grid li .thumb:is(:hover,:focus-visible) {
+    transform:perspective(850px) translateY(-5px) rotateY(0deg);
+    box-shadow:0 15px 30px #08162b38;
+  }
+}
