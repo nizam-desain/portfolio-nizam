@@ -79,7 +79,7 @@ const LAST2 = {
 const DECIDE = {
   layout(tall) {
     return tall
-      ? { vb: "0 0 360 680", doc: [70, 24, 220, 220], rows: [96, 146, 196], chip: [150, 38], stop: [[105, 268], [105, 268], [105, 268]], n1: [40, 300, 130, 52], n2: [190, 300, 130, 52], fu: [40, 474, 130, 52], rm: [190, 474, 130, 52], sum: [40, 570, 280, 96] }
+      ? { vb: "0 0 360 680", doc: [70, 24, 220, 220], rows: [96, 146, 196], chip: [150, 38], stop: [[105, 268], [105, 268], [105, 268]], n1: [40, 300, 130, 52], n2: [190, 300, 130, 52], fu: [40, 474, 130, 52], rm: [190, 474, 130, 52], sum: [40, 564, 280, 114] }
       : { vb: "0 0 820 470", doc: [40, 70, 230, 300], rows: [150, 210, 270], chip: [160, 40], n1: [320, 70, 150, 56], n2: [320, 300, 150, 56], fu: [690, 70, 120, 56], rm: [690, 300, 120, 56], sum: [400, 168, 250, 116] };
   },
   svg(tall) {
@@ -124,7 +124,7 @@ const DECIDE = {
         const mid = (i) => (tall ? [dx + 30 + (i - 1) * 6, L.rows[i] - ch / 2] : [dx + dw + 30, L.rows[i] - ch / 2 - 10 + (i - 1) * 16]);
         const nodeOf = (i) => (i < 2 ? L.n1 : L.n2);
         const atNode = (i) => { const n = nodeOf(i); return tall ? [n[0] - 10 + (i % 2) * 20, n[1] + n[3] + 6 + (i === 1 ? 44 : 0) - (i === 2 ? 0 : 0)] : [n[0] + n[2] + 10 - (i === 1 ? 0 : 0), n[1] + (i === 1 ? 52 : i === 0 ? -8 : 8)]; };
-        const final = (i) => { const n = i < 2 ? L.fu : L.rm; return tall ? [n[0] - 10, n[1] + n[3] + 4 + (i === 1 ? 44 : 0)] : [n[0] - 20, n[1] + n[3] + 8 + (i === 1 ? 46 : 0)]; };
+        const final = (i) => { const n = i < 2 ? L.fu : L.rm; return tall ? [n[0] - 10, n[1] + n[3] + 4 + (i === 1 ? 44 : 0)] : [n[0] - 42, n[1] + n[3] + 8 + (i === 1 ? 46 : 0)]; };
         const sumP = (i) => [L.sum[0] + 12, L.sum[1] + 36 + i * 20];
         $$(".chip", svg).forEach((g, i) => {
           let [x, y] = start(i);
@@ -154,8 +154,71 @@ const DECIDE = {
         const k = p < 0.04 ? 0 : p < 0.16 ? 1 : p < 0.34 ? 2 : p < 0.52 ? 3 : p < 0.66 ? 4 : p < 0.84 ? 5 : 6;
         if (sc.__k !== k) { sc.__k = k; const cap = $(".d-cap", sc); $(".d-cap-h", cap).textContent = CAPS()[k][0]; $(".d-cap-p", cap).textContent = CAPS()[k][1]; $$(".d-dots li", sc).forEach((li, j) => li.classList.toggle("on", j <= k)); if (!reduced()) anim(cap, [{ opacity: 0.2, transform: "translateY(8px)" }, { opacity: 1, transform: "none" }], { duration: 450 }); }
       };
-      sc.__onp = (p) => { sc.__p = p; upd(p); };
+      // Drive this demo by elapsed visible time, independent of document scroll restoration.
+      const controls = $(".approval-controls", sc);
+      const play = $("[data-action=play]", controls);
+      const stops = [0,.15,.33,.51,.65,.82,1];
+      const duration = 14000;
+      let visible = false, running = !reduced(), frame = 0, previous = 0;
+      sc.__p = reduced() ? 1 : 0;
       build();
+      function show(p) {
+        sc.__p = clamp(p);
+        upd(sc.__p);
+        if (p >= 1) running = false;
+        const text = running ? "Pause" : p >= 1 ? "Replay" : p > 0 ? "Resume" : "Play";
+        if (play.textContent !== text) play.textContent = text;
+      }
+      function tick(now) {
+        frame = 0;
+        if (!running || !visible || document.hidden) return;
+        const elapsed = previous ? Math.min(100,now-previous) : 0;
+        previous = now;
+        show(sc.__p + elapsed/duration);
+        if (running) frame = requestAnimationFrame(tick);
+      }
+      function sync() {
+        cancelAnimationFrame(frame);
+        previous = 0;
+        show(sc.__p);
+        if (running && visible && !document.hidden) frame = requestAnimationFrame(tick);
+      }
+      function act(event) {
+        const action = event.target.closest("button")?.dataset.action;
+        if (!action) return;
+        if (action === "play") {
+          if (sc.__p >= 1) sc.__p = 0;
+          running = !running;
+        } else if (action === "reset") {
+          sc.__p = 0;
+          running = !reduced();
+        } else {
+          running = false;
+          sc.__p = stops[clamp(sc.__k + (action === "next" ? 1 : -1),0,6)];
+        }
+        sync();
+      }
+      function motion() {
+        running = !reduced();
+        sc.__p = running ? 0 : 1;
+        sync();
+      }
+      const watch = new IntersectionObserver(([entry]) => {
+        visible = entry.isIntersecting && entry.intersectionRatio >= .25;
+        sync();
+      }, { threshold: [0,.25] });
+      watch.observe(holder);
+      document.addEventListener("visibilitychange",sync);
+      window.addEventListener("nz-motion",motion);
+      controls.addEventListener("click",act);
+      sync();
+      cleanups.push(() => {
+        watch.disconnect();
+        cancelAnimationFrame(frame);
+        controls.removeEventListener("click",act);
+        document.removeEventListener("visibilitychange",sync);
+        window.removeEventListener("nz-motion",motion);
+      });
       const ro = new ResizeObserver(build); ro.observe(holder); cleanups.push(() => ro.disconnect());
     });
   },

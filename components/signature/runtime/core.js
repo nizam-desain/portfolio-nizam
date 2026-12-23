@@ -13,7 +13,7 @@ export const seg = (p, a, b) => clamp((p - a) / (b - a));
 export const ease = (t) => 1 - Math.pow(1 - t, 3);
 
 /** Reduced motion: the site toggle (html.rm) or the operating-system setting. */
-export const reduced = () => document.documentElement.classList.contains("rm") || matchMedia("(prefers-reduced-motion: reduce)").matches;
+export const reduced = () => document.documentElement.classList.contains("rm");
 export const root = () => document.querySelector(".sig");
 
 export function anim(el, kf, o) {

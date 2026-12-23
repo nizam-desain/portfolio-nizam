@@ -47,7 +47,7 @@ export function SelectedWork() {
 
       <div className="wrap pj-wrap appr41" id="p-approval">
         <article aria-labelledby="t-p-approval">
-          <div className="d-scroll" data-demo="decide" data-scrub="pin">
+          <div className="d-scroll" data-demo="decide">
             <div className="d-sticky">
               <div className="d-copy">
                 <StoryCopy slug="request-approval-workflow" n="02" id="t-p-approval" />

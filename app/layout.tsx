@@ -87,7 +87,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         {/* Motion preference before first paint: stored choice, else the operating-system setting. */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `try{var m=localStorage.getItem("nz-motion");if(m==="reduced"||(!m&&matchMedia("(prefers-reduced-motion: reduce)").matches))document.documentElement.classList.add("rm")}catch(e){}`,
+            __html: `var m;try{m=localStorage.getItem("nz-motion")}catch(e){}if(m==="reduced"||(m!=="full"&&matchMedia("(prefers-reduced-motion: reduce)").matches))document.documentElement.classList.add("rm")`,
           }}
         />
       </head>

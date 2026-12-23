@@ -6,7 +6,18 @@ import { useEffect, useState } from "react";
  *  operating-system setting. The html.rm class is set before paint by the inline script in the layout. */
 export function MotionToggle() {
   const [full, setFull] = useState(true);
-  useEffect(() => setFull(!document.documentElement.classList.contains("rm")), []);
+  useEffect(() => {
+    setFull(!document.documentElement.classList.contains("rm"));
+    const pref=matchMedia("(prefers-reduced-motion: reduce)");
+    const update=()=>{
+      try { if(localStorage.getItem("nz-motion"))return; } catch {}
+      document.documentElement.classList.toggle("rm",pref.matches);
+      setFull(!pref.matches);
+      window.dispatchEvent(new CustomEvent("nz-motion"));
+    };
+    pref.addEventListener("change",update);
+    return ()=>pref.removeEventListener("change",update);
+  }, []);
   const toggle = () => {
     const next = !full;
     setFull(next);

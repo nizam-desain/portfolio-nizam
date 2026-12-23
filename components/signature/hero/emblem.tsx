@@ -11,19 +11,19 @@ export function Emblem() {
   const [intro, setIntro] = useState(false);
   useEffect(() => {
     let closed = false, dispose: (() => void) | undefined;
-    const reduced = document.documentElement.classList.contains("rm") || matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (!reduced && !location.hash && scrollY < 20) {
-      try {
-        if (!sessionStorage.getItem("nz-intro")) {
-          sessionStorage.setItem("nz-intro","1");
-          setIntro(true);
-        }
-      } catch {}
+    // Reloading the home page should replay the opening, including a restored scroll position.
+    const navigation=performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined;
+    const home=!location.hash || location.hash==="#top";
+    const refresh=navigation?.type==="reload";
+    if(!document.documentElement.classList.contains("rm") && (refresh || (home && scrollY<20))){
+      setIntro(true);
     }
+    const finish=()=>setIntro(false);
+    window.addEventListener("nz-motion",finish);
     import("./sculpture").then(({ mount }) => {
       if (!closed && canvas.current) dispose = mount(canvas.current, setReady, setSide);
     }).catch(() => setReady(false));
-    return () => { closed = true; dispose?.(); };
+    return () => { closed = true; window.removeEventListener("nz-motion",finish); dispose?.(); };
   }, []);
   return <>
     {intro && createPortal(<div className="nz-intro" aria-hidden="true" onAnimationEnd={e => {
