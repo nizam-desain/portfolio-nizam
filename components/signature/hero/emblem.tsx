@@ -7,6 +7,7 @@ import { ZMark } from "../../site/z-mark";
 export function Emblem() {
   const canvas = useRef<HTMLCanvasElement>(null);
   const [ready, setReady] = useState(false);
+  const [side,setSide]=useState<"front"|"back"|null>(null);
   const [intro, setIntro] = useState(false);
   useEffect(() => {
     let closed = false, dispose: (() => void) | undefined;
@@ -20,7 +21,7 @@ export function Emblem() {
       } catch {}
     }
     import("./sculpture").then(({ mount }) => {
-      if (!closed && canvas.current) dispose = mount(canvas.current, setReady);
+      if (!closed && canvas.current) dispose = mount(canvas.current, setReady, setSide);
     }).catch(() => setReady(false));
     return () => { closed = true; dispose?.(); };
   }, []);
@@ -31,7 +32,12 @@ export function Emblem() {
     <div className="h41-stage nz-stage">
       {!ready && <div className="nz-still"><ZMark size={220}/></div>}
       <canvas ref={canvas} tabIndex={ready ? 0 : -1} role="img" aria-label="NZ sculpture. Drag or use arrow keys to rotate. Home resets the view." />
-      {ready && <span>↔ &nbsp; Drag to rotate</span>}
+      {ready && <div className="nz-spin-controls">
+        <span>↔ Drag to rotate</span>
+        {side && <button type="button" onClick={()=>canvas.current?.dispatchEvent(new Event("nz-flip"))}>
+          {side==="front"?"Show portrait":"Show NZ"} ↻
+        </button>}
+      </div>}
     </div>
   </>;
 }

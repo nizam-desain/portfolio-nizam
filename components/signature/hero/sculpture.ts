@@ -3,7 +3,7 @@ import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import { letters } from "./mark";
 
-export function mount(canvas: HTMLCanvasElement, ready: (value:boolean)=>void) {
+export function mount(canvas: HTMLCanvasElement, ready: (value:boolean)=>void, side:(value:"front"|"back")=>void) {
   if (!canvas.getContext("webgl2", { alpha:true, antialias:true, powerPreference:"low-power" })) return;
   const gl = new T.WebGLRenderer({ canvas, alpha:true, antialias:true, powerPreference:"low-power" });
   gl.toneMapping = T.ACESFilmicToneMapping;
@@ -31,6 +31,7 @@ export function mount(canvas: HTMLCanvasElement, ready: (value:boolean)=>void) {
   }
   plate(1.54,.3,0,blue);
   plate(1.47,.024,.152,face);
+  const reverse:T.Mesh[]=[];
   for(const sign of [-1,1]) {
     hoop(1.51,.047,sign*.145);
     hoop(1.44,.009,sign*.165);
@@ -46,10 +47,12 @@ export function mount(canvas: HTMLCanvasElement, ready: (value:boolean)=>void) {
       const outline = new T.Shape(points.map(([x,y])=>new T.Vector2(x,y)));
       const g = new T.ExtrudeGeometry(outline,{depth:.116,bevelSize:.012,bevelThickness:.016,bevelSegments:4});
       if(sign<0) g.rotateY(Math.PI);
-      part(g,gold,sign*.182);
+      const letter=part(g,gold,sign*.182);
+      if(sign<0)reverse.push(letter);
     }
     for(const y of [-.98,.98]) {
       const gem = part(new T.OctahedronGeometry(.09),gold,sign*.18);
+      if(sign<0)reverse.push(gem);
       gem.position.y=y; gem.scale.x=.55;
     }
   }
@@ -124,8 +127,35 @@ export function mount(canvas: HTMLCanvasElement, ready: (value:boolean)=>void) {
   },opts);
   canvas.addEventListener("webglcontextlost",()=>ready(false),opts);
   canvas.addEventListener("webglcontextrestored",()=>{ready(true);request()},opts);
+  let lastSide="", closed=false;
+  const portrait=new T.MeshBasicMaterial({toneMapped:false});
+  const texture=new T.TextureLoader().load("/images/portrait-hero.jpg",map=>{
+    if(closed){map.dispose();return}
+    map.colorSpace=T.SRGBColorSpace;
+    map.repeat.set(.86,.688);
+    map.offset.set(.002,.25);
+    map.anisotropy=Math.min(4,gl.capabilities.getMaxAnisotropy());
+    portrait.map=map;
+    reverse.forEach(mesh=>mesh.visible=false);
+    part(new T.CircleGeometry(1.306,144).rotateY(Math.PI),portrait,-.173);
+    function sync(){
+      const value=Math.cos(yaw)>=0?"front":"back";
+      if(value!==lastSide){lastSide=value;side(value)}
+    }
+    sync();
+    canvas.addEventListener("nz-flip",()=>{
+      const back=Math.cos(yaw)>=0;
+      const goal=back?Math.PI-.10:-.34;
+      yaw=goal+2*Math.PI*Math.round((yaw-goal)/(2*Math.PI));
+      pitch=back?.045:.14;dx=dy=0;sync();request();
+    },opts);
+    canvas.addEventListener("pointermove",sync,opts);
+    canvas.addEventListener("keydown",sync,opts);
+    request();
+  });
   resize();settings();ready(true);
   return ()=>{
+    closed=true;texture.dispose();portrait.dispose();
     cancelAnimationFrame(frame);events.abort();observer.disconnect();sizes.disconnect();theme.disconnect();
     scene.traverse(o=>{if(o instanceof T.Mesh)o.geometry.dispose()});
     [gold,satin,blue,face].forEach(m=>m.dispose());env.dispose();gl.dispose();

@@ -226,7 +226,7 @@
 .nz-stage>* {grid-area:1/1}
 .nz-stage canvas {width:100%;height:100%;position:absolute;inset:0; touch-action:pan-y; cursor:grab; z-index:1}
 .nz-stage canvas:active {cursor:grabbing}
-.nz-stage span {align-self:end; letter-spacing:.18em; text-transform:uppercase; font-size:.68rem; color:var(--ink2); pointer-events:none}
+.nz-stage span {align-self:center; letter-spacing:.18em; text-transform:uppercase; font-size:.68rem; color:var(--ink2); pointer-events:none}
 .nz-stage:before {content:""; position:absolute;bottom:6%;left:20%;width:60%;height:8%;background:radial-gradient(closest-side,#09172955,transparent);filter:blur(6px)}
 .dark .nz-stage:before {background:radial-gradient(closest-side,#000b,transparent)}
 .nz-still {display:grid;place-items:center; width:60%; aspect-ratio:1; border-radius:50%; color:#ffdfa3; background:radial-gradient(ellipse at 25% 15%,#304667,#081328 72%); border:4px double #d8b06d; box-shadow:0 16px 30px #0003}
@@ -338,3 +338,45 @@
   }
 }
 @keyframes closing-light{to{filter:drop-shadow(0 0 22px #f9c25c) brightness(1.22)}}
+
+/* Portraits use the original photographs, with independent framing at each size. */
+.sig .nz-byline{gap:clamp(1rem,1.7vw,1.6rem);font-size:clamp(.96rem,1.3vw,1.12rem)}
+.nz-headshot,.nz-editorial{display:block;position:relative;isolation:isolate;cursor:zoom-in;border:0;background:transparent;padding:0}
+.nz-headshot{width:clamp(120px,10vw,140px);aspect-ratio:1;border-radius:50%;flex:none;padding:4px;background:linear-gradient(135deg,#f8dea9,#936531,#edc780)}
+.nz-headshot:before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(transparent 0 58%,#fff9dc 70%,transparent 82%);z-index:-1}
+.nz-headshot span,.nz-editorial span{display:block;overflow:hidden;width:100%;height:100%}
+.nz-headshot span{border-radius:50%;border:2px solid var(--bg)}
+.nz-byline .nz-headshot img,.nz-editorial img{display:block;max-width:none;width:100%;height:100%;object-fit:cover;border-radius:0;box-shadow:none}
+.nz-byline .nz-headshot img{width:116%;height:116%;object-position:center 15%;transform-origin:44% 43%}
+.sig .ab41.ab41-one{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);align-items:center;gap:clamp(2rem,6vw,6rem)}
+.nz-about-photo{width:100%;max-width:27rem;justify-self:center}
+.nz-editorial{width:100%;aspect-ratio:4/5;padding:7px;border:1px solid var(--gold-t);box-shadow:0 22px 45px -24px #07162888}
+.nz-editorial span{position:absolute;inset:7px;width:auto;height:auto}
+.nz-editorial img{width:137%;height:137%;translate:-7% -6%;transform-origin:41% 34%}
+.nz-spin-controls{position:absolute;bottom:-.45rem;display:flex;align-items:center;justify-content:center;gap:1rem;z-index:2}
+.nz-spin-controls span,.nz-spin-controls button{color:var(--ink2);font-size:.73rem;letter-spacing:.06em}
+.nz-spin-controls button{border:0;background:none;text-decoration:underline;text-underline-offset:.32rem;text-decoration-color:var(--gold);cursor:pointer;min-height:44px;padding:.3rem;color:var(--ink)}
+.nz-portrait-dialog{position:fixed;inset:0;width:fit-content;height:fit-content;max-width:94vw;max-height:92dvh;border:1px solid #dcbe88;padding:0;margin:auto;background:#121c2c;overflow:hidden}
+.nz-portrait-dialog::backdrop{background:#030918db;backdrop-filter:blur(9px)}
+.nz-portrait-dialog img{max-height:91dvh;max-width:93vw;width:auto;height:auto;display:block}
+.nz-portrait-dialog button{position:absolute;right:.75rem;top:.75rem;background:#091729ed;color:white;border:1px solid #f4d194;border-radius:50%;width:44px;height:44px;font:26px/1 sans-serif;cursor:pointer}
+html:has(.nz-portrait-dialog[open]){overflow:hidden}
+@media(prefers-reduced-motion:no-preference){
+  html:not(.rm) .nz-headshot:before{animation:nz-orbit 9s linear infinite}
+  html:not(.rm) :is(.nz-headshot,.nz-editorial) img{transition:scale .65s cubic-bezier(.2,.78,.2,1)}
+  html:not(.rm) :is(.nz-headshot,.nz-editorial):is(:hover,:focus-visible) img{scale:1.055}
+  html:not(.rm) .nz-portrait-dialog[open]{animation:nz-enlarge .38s ease-out}
+}
+@keyframes nz-orbit{to{rotate:360deg}}
+@keyframes nz-enlarge{from{opacity:0;scale:.94}to{opacity:1;scale:1}}
+@container site (max-width:900px){
+  .sig .ab41.ab41-one{grid-template-columns:1fr}
+  .nz-about-photo{grid-row:1;max-width:21rem}
+  .nz-headshot{width:clamp(90px,26vw,120px)}
+  .sig .nz-byline{font-size:.94rem}
+  .nz-stage{margin-bottom:1rem}
+}
+@container site (max-width:360px){
+  .sig .nz-byline{font-size:.85rem;gap:.7rem}
+  .nz-headshot{width:82px}
+}

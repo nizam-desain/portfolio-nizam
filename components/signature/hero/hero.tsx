@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { Portrait } from "../portrait";
 import { hero, profile } from "@/data/content";
 import { Emblem } from "./emblem";
 import { ExtLink } from "@/components/signature/ext-link";
@@ -22,7 +22,7 @@ export function SignatureHero() {
             Nizam <em>Zahrani</em>
           </h1>
           <div className="nz-byline" data-e="name">
-            <Image src={profile.portrait.src} alt="Nizam Zahrani" width={64} height={64} priority />
+            <Portrait />
             <p>HR Information Systems Intern<br/><strong>Mattel Indonesia</strong></p>
           </div>
           <p className="lede">I map business processes and test how systems handle real-world exceptions.</p>
