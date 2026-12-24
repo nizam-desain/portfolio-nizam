@@ -95,7 +95,7 @@ export const jakartaMengabdi = {
 };
 
 /* Credentials picked for business analysis, management and strategy (the rest live at /credentials) */
-export const credentialsTop = ["saylor-bus301", "open-university-recruitment", "google-ai-professional", "google-ai-data-analysis", "dicoding-financial-literacy", "efset"];
+export const credentialsTop = ["forage-pwc-technology-consulting", "saylor-bus301", "open-university-recruitment", "google-ai-professional", "google-ai-data-analysis", "efset"];
 
 /* Scenario copy for the homepage demonstrations (fictional data) */
 export const decideCaps: [string, string][] = [

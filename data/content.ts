@@ -710,7 +710,7 @@ export type CertCategory = "Human Resources" | "AI & Data" | "Technology & Devel
 export type Certificate = {
   id: string;
   name: string;
-  issuer: "Saylor University" | "The Open University" | "Google" | "Dicoding Indonesia" | "EF SET";
+  issuer: "Saylor University" | "The Open University" | "Google" | "Dicoding Indonesia" | "EF SET" | "Forage";
   platform?: string;
   category: CertCategory;
   issued: string;
@@ -736,11 +736,25 @@ const cert = (slug: string, width: number, height: number) => ({
   height,
 });
 
-// 18 unique credentials (16 earlier + 2 added Nov 2026). Duplicate copies in the source PDF (Google AI
+// 19 unique credentials (16 earlier + 2 added Nov 2026 + 1 added Dec 2026). Duplicate copies in the source PDF (Google AI
 // Professional Certificate, AI for App Building, Belajar Dasar
 // Pengembangan Aplikasi Mobile) were removed by credential ID.
 // Verification URLs are the ones printed on each certificate.
 export const certificates: Certificate[] = [
+  {
+    id: "forage-pwc-technology-consulting",
+    name: "Technology Consulting Job Simulation",
+    issuer: "Forage",
+    platform: "PwC US",
+    type: "Certificate of Completion",
+    category: "Business & Finance",
+    issued: "Dec 2026",
+    sort: "2026-12-24",
+    credentialId: "6b2cb80b4b74cc086dfe2ddd",
+    topics: ["Client interview guide", "User stories", "MVP roadmap", "Executive summary"],
+    note: "Self-paced simulation of an ERP upgrade: interview guide, user stories, MVP roadmap and executive summary.",
+    image: cert("forage-pwc-technology-consulting", 1287, 911),
+  },
   {
     id: "saylor-bus301",
     name: "BUS301: Human Resource Management",
