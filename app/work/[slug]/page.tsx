@@ -71,7 +71,7 @@ function Gallery({ w }: { w: Work }) {
             </div>
             <figcaption>
               <span>{g.caption}</span>
-              <span>{g.kind} · illustrative</span>
+              <span>{g.kind === "Project screenshot" ? g.kind : `${g.kind} · illustrative`}</span>
             </figcaption>
           </figure>
         ),
@@ -353,6 +353,7 @@ function genericChapters(w: Work, e: Editorial): Chapter[] {
         </ul>
       ),
     });
+    if (w.gallery?.length) out.push({ id: "work", title: "The work", body: <Gallery w={w} /> });
   }
   out.push({ id: "outcome", title: "Outcome and limitations", body: <Outcome w={w} /> });
   if (e.lesson) out.push({ id: "lessons", title: "Lessons learned", body: <Lesson e={e} /> });

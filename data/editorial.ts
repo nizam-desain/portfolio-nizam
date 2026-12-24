@@ -190,6 +190,13 @@ export const editorial: Record<string, Editorial> = {
     stt: "Academic build",
     group: "Coursework & technical",
   },
+  "coffeeco-sprint-planning": {
+    head: "Turning two app pilots into a sprint the team can build and test.",
+    mine: "Compared the pilot results and planned the next sprint on a Trello board.",
+    st: "prop",
+    stt: "Practice simulation, not built",
+    group: "Coursework & technical",
+  },
 };
 
 export const archiveGroups = ["Professional", "Competitions & proposals", "Coursework & technical"] as const;

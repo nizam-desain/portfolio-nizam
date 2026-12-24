@@ -85,7 +85,7 @@ export function SelectedWork() {
 
       <div className="wrap">
         <p className="arch-all">
-          <Link className="btn btn-s mag" href="/work">Explore all eight projects →</Link>
+          <Link className="btn btn-s mag" href="/work">Explore all nine projects →</Link>
         </p>
       </div>
     </section>

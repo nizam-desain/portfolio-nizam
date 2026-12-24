@@ -30,7 +30,7 @@ export function SelectedWork() {
             Selected work
           </h2>
           <Link className="tl" href="/work">
-            All eight projects <span aria-hidden="true">→</span>
+            All nine projects <span aria-hidden="true">→</span>
           </Link>
         </header>
 

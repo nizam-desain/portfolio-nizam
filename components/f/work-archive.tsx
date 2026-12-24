@@ -18,6 +18,7 @@ const order = [
   "amartha-proxyscore",
   "erp-business-process-analysis",
   "mobile-inventory",
+  "coffeeco-sprint-planning",
 ];
 
 export function WorkArchive() {

@@ -104,7 +104,7 @@ export type Work = {
   /** Original artwork (3D renders and conceptual mockups made for this site). */
   cover: string;
   tint: "peach" | "lav" | "sage" | "mist";
-  gallery?: { src: string; w: number; h: number; alt: string; caption: string; kind: "Original artwork" | "Conceptual mockup" }[];
+  gallery?: { src: string; w: number; h: number; alt: string; caption: string; kind: "Original artwork" | "Conceptual mockup" | "Project screenshot" }[];
   compare?: { before: string; after: string; beforeLabel: string; afterLabel: string };
   insight?: string;
   /** Optional overrides for the outcome panel. */
@@ -471,6 +471,45 @@ export const work: Work[] = [
     skills: ["Java", "Android", "PHP", "MySQL"],
     cover: art("inventory-cover"),
     tint: "lav",
+  },
+  {
+    slug: "coffeeco-sprint-planning",
+    index: "09",
+    title: "CoffeeCo Sprint Planning",
+    line: "A coffee chain tested two app offers. This sprint plan combines them and tests the result properly.",
+    kind: "Coursework",
+    organization: "BCG job simulation on Forage",
+    role: "Product manager (simulated)",
+    period: "Dec 2026",
+    status: "Practice simulation",
+    evidence: "ongoing",
+    motif: "grid",
+    facts: [
+      { value: "3", label: "epics" },
+      { value: "4", label: "user stories" },
+      { value: "9", label: "tasks and checks" },
+    ],
+    did: [
+      "Compared two one-week app pilots on revenue, profit and ticket size.",
+      "Planned the next sprint in Trello, from epics and user stories to tasks and tests.",
+      "Added a group of customers who receive no offer, so the next test can show what the offer changed.",
+    ],
+    gallery: [
+      {
+        src: "/images/coffeeco-sprint-board.png",
+        w: 1037,
+        h: 597,
+        alt: "Trello board with four lists: Epic, Story, Task and Test. Green, orange and blue labels link each card to one of three epics.",
+        caption: "Each colour follows one epic across the board",
+        kind: "Project screenshot",
+      },
+    ],
+    outcomes: ["A sprint board with epics, user stories, tasks and tests"],
+    limits: "A self-paced practice exercise with a fictional client. It is not employment at BCG, and nothing was built or launched.",
+    skills: ["Agile planning", "User stories", "Pilot analysis", "Trello"],
+    link: { label: "Open the live Trello board", href: "https://trello.com/b/iTWIqPqw/coffeeco-sprint-2-personalized-offers" },
+    cover: art("sprint-cover"),
+    tint: "peach",
   },
 ];
 
