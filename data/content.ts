@@ -736,7 +736,7 @@ const cert = (slug: string, width: number, height: number) => ({
   height,
 });
 
-// 20 unique credentials (16 earlier + 2 added Nov 2026 + 2 added Dec 2026). Duplicate copies in the source PDF (Google AI
+// 21 unique credentials (16 earlier + 2 added Nov 2026 + 3 added Dec 2026). Duplicate copies in the source PDF (Google AI
 // Professional Certificate, AI for App Building, Belajar Dasar
 // Pengembangan Aplikasi Mobile) were removed by credential ID.
 // Verification URLs are the ones printed on each certificate.
@@ -769,6 +769,21 @@ export const certificates: Certificate[] = [
     topics: ["Challenging assumptions", "Framing questions", "Structured brainstorming"],
     note: "Self-paced simulation: challenged assumptions and brainstormed revenue ideas for a fictional luxury clothing company.",
     image: cert("forage-bcg-strategy-consulting", 953, 677),
+  },
+  {
+    id: "forage-kpmg-audit",
+    name: "Audit Job Simulation",
+    issuer: "Forage",
+    platform: "KPMG UK",
+    type: "Certificate of Completion",
+    category: "Business & Finance",
+    issued: "Dec 2026",
+    sort: "2026-12-24",
+    credentialId: "6b2cb7c060c081e781605bd8",
+    verifyUrl: "https://www.theforage.com/completion-certificates/M5Hbs7p5wJBCofkDL/B4ipzwbKs2KSCFujT_M5Hbs7p5wJBCofkDL_6b2cb6d34b74cc086dfdf53f_1798098251223_completion_certificate.pdf",
+    topics: ["Audit risk assessment", "Materiality", "Revenue analytics"],
+    note: "Self-paced simulation: flagged high-risk accounts and tested recorded revenue at three gyms for a fictional client.",
+    image: cert("forage-kpmg-audit", 1287, 911),
   },
   {
     id: "saylor-bus301",
