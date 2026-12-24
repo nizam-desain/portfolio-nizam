@@ -790,6 +790,7 @@ export const certificates: Certificate[] = [
     issued: "Dec 2026",
     sort: "2026-12-24",
     credentialId: "6b2cb80b4b74cc086dfe2ddd",
+    verifyUrl: "https://www.theforage.com/completion-certificates/CA4pBqsy4b4PdyaBP/CnMjmmEz4NuAswiMt_CA4pBqsy4b4PdyaBP_6b2cb6d34b74cc086dfdf53f_1798095669577_completion_certificate.pdf",
     topics: ["Client interview guide", "User stories", "MVP roadmap", "Executive summary"],
     note: "Self-paced simulation of an ERP upgrade: interview guide, user stories, MVP roadmap and executive summary.",
     image: cert("forage-pwc-technology-consulting", 1287, 911),
