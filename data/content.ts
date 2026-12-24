@@ -482,7 +482,7 @@ export const work: Work[] = [
     role: "Product manager (simulated)",
     period: "Dec 2026",
     status: "Practice simulation",
-    evidence: "ongoing",
+    evidence: "confirmed",
     motif: "grid",
     facts: [
       { value: "3", label: "epics" },
@@ -775,7 +775,7 @@ const cert = (slug: string, width: number, height: number) => ({
   height,
 });
 
-// 21 unique credentials (16 earlier + 2 added Nov 2026 + 3 added Dec 2026). Duplicate copies in the source PDF (Google AI
+// 22 unique credentials (16 earlier + 2 added Nov 2026 + 4 added Dec 2026). Duplicate copies in the source PDF (Google AI
 // Professional Certificate, AI for App Building, Belajar Dasar
 // Pengembangan Aplikasi Mobile) were removed by credential ID.
 // Verification URLs are the ones printed on each certificate.
@@ -793,6 +793,21 @@ export const certificates: Certificate[] = [
     topics: ["Client interview guide", "User stories", "MVP roadmap", "Executive summary"],
     note: "Self-paced simulation of an ERP upgrade: interview guide, user stories, MVP roadmap and executive summary.",
     image: cert("forage-pwc-technology-consulting", 1287, 911),
+  },
+  {
+    id: "forage-bcg-digital-transformation",
+    name: "Digital Transformation Job Simulation",
+    issuer: "Forage",
+    platform: "BCG",
+    type: "Certificate of Completion",
+    category: "Business & Finance",
+    issued: "Dec 2026",
+    sort: "2026-12-24",
+    credentialId: "6b2ccf6f60c081e7816452bd",
+    verifyUrl: "https://www.theforage.com/completion-certificates/SKZxezskWgmFjRvj9/cT6tMKSaMryk6PGaF_SKZxezskWgmFjRvj9_6b2cb6d34b74cc086dfdf53f_1798100837860_completion_certificate.pdf",
+    topics: ["Market research", "Feature prioritisation", "Pilot analysis", "Sprint planning"],
+    note: "Self-paced simulation: researched app trends, compared two pilots and planned a sprint for a fictional coffee chain.",
+    image: cert("forage-bcg-digital-transformation", 1287, 911),
   },
   {
     id: "forage-bcg-strategy-consulting",
