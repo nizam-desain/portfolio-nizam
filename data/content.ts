@@ -736,7 +736,7 @@ const cert = (slug: string, width: number, height: number) => ({
   height,
 });
 
-// 19 unique credentials (16 earlier + 2 added Nov 2026 + 1 added Dec 2026). Duplicate copies in the source PDF (Google AI
+// 20 unique credentials (16 earlier + 2 added Nov 2026 + 2 added Dec 2026). Duplicate copies in the source PDF (Google AI
 // Professional Certificate, AI for App Building, Belajar Dasar
 // Pengembangan Aplikasi Mobile) were removed by credential ID.
 // Verification URLs are the ones printed on each certificate.
@@ -754,6 +754,21 @@ export const certificates: Certificate[] = [
     topics: ["Client interview guide", "User stories", "MVP roadmap", "Executive summary"],
     note: "Self-paced simulation of an ERP upgrade: interview guide, user stories, MVP roadmap and executive summary.",
     image: cert("forage-pwc-technology-consulting", 1287, 911),
+  },
+  {
+    id: "forage-bcg-strategy-consulting",
+    name: "Introduction to Strategy Consulting Job Simulation",
+    issuer: "Forage",
+    platform: "BCG",
+    type: "Certificate of Completion",
+    category: "Business & Finance",
+    issued: "Dec 2026",
+    sort: "2026-12-24",
+    credentialId: "6b2cc5c44b74cc086d007f1c",
+    verifyUrl: "https://www.theforage.com/completion-certificates/SKZxezskWgmFjRvj9/4Rfzeut8gXmNwfxXv_SKZxezskWgmFjRvj9_6b2cb6d34b74cc086dfdf53f_1798096722932_completion_certificate.pdf",
+    topics: ["Challenging assumptions", "Framing questions", "Structured brainstorming"],
+    note: "Self-paced simulation: challenged assumptions and brainstormed revenue ideas for a fictional luxury clothing company.",
+    image: cert("forage-bcg-strategy-consulting", 953, 677),
   },
   {
     id: "saylor-bus301",
