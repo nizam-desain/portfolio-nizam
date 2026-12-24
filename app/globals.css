@@ -1691,7 +1691,7 @@
   display: grid;
   grid-template-columns: 12.5rem minmax(0, 1fr);
   gap: clamp(2rem, 1rem + 3vw, 3.5rem);
-  padding: 3rem 0 6rem;
+  padding-block: 3rem 6rem;
 }
 .rail {
   position: sticky;
